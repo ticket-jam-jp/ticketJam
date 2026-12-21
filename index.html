@@ -697,10 +697,10 @@ const d=getParam("d");
 const v=getParam("v");
 const s=getParam("s");
 const p=getParam("p");
-const q=getParam("q");
+const qty=getParam("q");
 const f=getParam("f");
-const {qty,fee}=CFG.ticket;
-if(t&&d&&v&&s&&p&&q&&f){
+const {fee}=CFG.ticket;
+if(t&&d&&v&&s&&p&&qty&&f){
   id("v-login").classList.remove("on");
   setData({
     title:t,
