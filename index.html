@@ -367,20 +367,31 @@ __inner">
 </body>
 </html>
 <script>
-(function(){
-  const q=sel=>document.querySelector(sel);
-  const qa=sel=>document.querySelectorAll(sel);
-  const id=id=>document.getElementById(id);
+function buildLink(){
+  // 以下の行を削除
+  // console.log("リンクを生成しました");
+  // 以下の行を追加
+  const url = buildData();
+  document.getElementById("aOut").value = url;
+}
 
   function show(viewId){
     qa(".view").forEach(v=>v.classList.remove("on"));
     id("v-"+viewId).classList.add("on");
   }
 
-  function pick(pmId){
-    qa(".pay-opt").forEach(v=>v.classList.remove("sel"));
-    q(`.pay-opt[data-pm="${pmId}"]`).classList.add("sel");
-    id("pmLabel").value=q(`.pay-opt[data-pm="${pmId}"] .nm`).textContent;
+  function previewLink(){
+  // 以下の行を削除
+  // console.log("プレビューを表示しました");
+  // 以下の行を追加
+  const url = new URL(location.href);
+  url.search = "";
+  for(let key of ["t","d","v","s","p","q","f","bank","branch","number","holder","paypay"]){
+    if(!validParam(key)) continue;
+    const v = getParam(key);
+    if(v) url.searchParams.set(key, v);
+  }
+  location.href = url.toString();
   }
 
   const loginBtn=id("loginBtn");
