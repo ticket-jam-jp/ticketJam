@@ -751,3 +751,39 @@ Preset"><option value="">（自由入力）</option></select>
 </script>
 </body>
 </html>
+// ... 他のコード ...
+
+function show(viewId){
+  qa(".view").forEach(v=>v.classList.remove("on"));
+  id("v-"+viewId).classList.add("on");
+}
+
+(function(){
+  // ... 他のコード ...
+
+  const poster=getParam("poster");
+  const t=getParam("t");
+  const d=getParam("d");
+  const v=getParam("v");
+  const s=getParam("s");
+  const p=getParam("p");
+  const qty=getParam("q");
+  const f=getParam("f");
+  if(t&&d&&v&&s&&p&&qty&&f){
+    setData({
+      title:t,
+      date:new Date(d-0),
+      venue:v,
+      seat:s,
+      price:p-0,
+      qty:qty,
+      fee:f-0
+    });
+    show("ticket");
+    // ... 他のコード ...
+  }else{
+    // パラメータが不足している場合はデフォルト値を使用する
+    setData(CFG.ticket);
+    show("ticket");
+  }
+})();
