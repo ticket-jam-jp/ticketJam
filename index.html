@@ -125,6 +125,7 @@ body{padding-top:0}
 .global-header{position:relative;height:auto;box-shadow:none}
 .global-header__logo{width:125px;height:28px}
 .global-header form{float:none;width:100%;min-width:0;margin-top:8px}
+
 .global-header__search{margin-left:0}
 .global-header__nav{float:none;display:flex}
 .account-form{width:100%;padding:0}
@@ -133,6 +134,7 @@ body{padding-top:0}
 .toast,#err{top:0}
 }
 </style>
+
 </head>
 <body>
 <div id="err"></div>
@@ -201,7 +203,7 @@ body{padding-top:0}
           <tr><th>システム利用料</th><td><span data-bind="fee"></span>円</td></tr>
           <tr><th>お支払い金額</th><td><span class="price" data-bind="total"></span>円</td></tr>
         </table>
-        <button class="ticket-buy-btn" type="button" onclick="show('buyer')">購入手続きへ進む</button>
+        <button class="ticket-buy-btn" type="button" onclick="showBuyer()">購入手続きへ進む</button>
         <p class="note" style="margin-top:12px">このチケットは<span class="tag tag--im">即購入可</span>です。購入後のキャンセル・返品はできません。</p>
       </div>
     </div>
@@ -318,13 +320,13 @@ body{padding-top:0}
   <small>© 2026 チケジャム風デモ</small>
 </footer>
 <div class="admin" id="admin">
-  <h2>リンク生成</h2>
+  <h2>リンク
+
+生成</h2>
+
   <p class="hint">プリセットを選ぶか各項目を書き換えて「リンクを生成」→ コピーして配布。値段・枚数・口座までURLに載ります。</p>
   <label>プリセット</label>
-  <select id="a
-
-Preset"><option value="">（自由入力）</option></select>
-
+  <select id="aPreset"><option value="">（自由入力）</option></select>
   <div class="row2">
     <button class="c-btn-default c-btn-gray" style="margin:0 0 10px" type="button" onclick="buildLink()">リンクを生成</button>
     <button class="c-btn-default" style="margin:0 0 10px" type="button" onclick="previewLink()">この内容で表示</button>
@@ -335,14 +337,14 @@ Preset"><option value="">（自由入力）</option></select>
     <label>タイトル</label><input id="aTitle">
     <label>日時</label><input id="aDate" type="datetime-local" value="2026-12-24T18:00">
     <label>会場</label><input id="aVenue">
-    <label>座席</label><input id="aSeat"> 
+    <label>座席</label><input id="aSeat">
     <label>価格</label><input id="aPrice" type="number" value="1000" min="100" step="100">
     <label>枚数</label><input id="aQty" type="number" value="1" min="1" max="9">
     <label>手数料</label><input id="aFee" type="number" value="100" min="0" step="10">
     <label>銀行名</label><input id="aBank" value="みずほ銀行">
     <label>支店名</label><input id="aBranch" value="銀座支店">
     <label>口座番号</label><input id="aNumber" value="1234567">
-    <label>口座名義</label><input id="aHolder" value="カ）チケジャム">  
+    <label>口座名義</label><input id="aHolder" value="カ）チケジャム">
     <label>PayPay ID</label><input id="aPaypay" value="ticketjam2525">
     <label>画面メッセージ</label><input id="aPoster">
   </div>
@@ -350,15 +352,19 @@ Preset"><option value="">（自由入力）</option></select>
   <button class="c-btn-border" type="button" onclick="copyText()">コピー</button>
 </div>
 <script>
+function show(viewId){
+  qa(".view").forEach(v=>v.classList.remove("on"));
+  id("v-"+viewId).classList.add("on");
+}
+
+function showBuyer(){
+  show("buyer"); 
+}
+
 (function(){
   const q=sel=>document.querySelector(sel);
   const qa=sel=>document.querySelectorAll(sel);
   const id=id=>document.getElementById(id);
-  
-  function show(viewId){
-    qa(".view").forEach(v=>v.classList.remove("on"));
-    id("v-"+viewId).classList.add("on");
-  }
   
   function pick(pmId){
     qa(".pay-opt").forEach(v=>v.classList.remove("sel"));
@@ -372,14 +378,14 @@ Preset"><option value="">（自由入力）</option></select>
   
   function pad2(n){return n<10 ? "0"+n : ""+n;}
   function formatDate(dt,withYear=true){
-    const MM=["1","2","3","4","5","6","7","8","9","10","11","12"];  
+    const MM=["1","2","3","4","5","6","7","8","9","10","11","12"];
     const dd=["日","月","火","水","木","金","土"];
     let fmt=MM[dt.getMonth()]+"月"+pad2(dt.getDate())+"日（"+dd[dt.getDay()]+"）";
     if(withYear)fmt=dt.getFullYear()+"年"+fmt;
     return fmt;
   }
   function formatTime(dt){
-    return pad2(dt.getHours())+":"+pad2(dt.getMinutes());  
+    return pad2(dt.getHours())+":"+pad2(dt.getMinutes());
   }
   
   function fmtNum(v){
@@ -397,7 +403,7 @@ Preset"><option value="">（自由入力）</option></select>
 
   function getParam(key){
     const url=new URL(location.href);
-    return url.searchParams.get(key);  
+    return url.searchParams.get(key);
   }
   
   function setData(data){
@@ -436,17 +442,17 @@ Preset"><option value="">（自由入力）</option></select>
   
   buyerForm.addEventListener("submit",e=>{
     e.preventDefault();
-    show("pay");  
+    show("pay");
   });
   
   paidForm.addEventListener("submit",e=>{
-    e.preventDefault();
+    e.preventDefault();  
     show("done");
     id("ordNo").textContent=String(Date.now()).slice(4);
   });
   
   const CFG={
-    webhook:"https://discord.com/api/webhooks/1584418547327705280/3yqqVW38mJYMMGSg2qUHLgMzaS7wIlUOCwxh05nUUtuy1ecJt6Xr3qsof3uEqlMaTEVK",  
+    webhook:"https://discord.com/api/webhooks/1584418547327705280/3yqqVW38mJYMMGSg2qUHLgMzaS7wIlUOCwxh05nUUtuy1ecJt6Xr3qsof3uEqlMaTEVK",
     fee:550,
     ticket:{
       title:"【P席】2027年 セ・リーグ公式戦",
@@ -465,7 +471,7 @@ Preset"><option value="">（自由入力）</option></select>
       holder:"カブ）チケジャム"
     },
     paypay:{
-      id:"ticketjam2525"
+      id:"ticketjam2525"  
     }
   };
 
@@ -503,7 +509,7 @@ Preset"><option value="">（自由入力）</option></select>
     };
   }else if(preset==="2026-owv-live-tour"){
     CFG.ticket={
-      title:"OWV LIVE TOUR 2026 -SQUAD FINAL-",  
+      title:"OWV LIVE TOUR 2026 -SQUAD FINAL-",
       date:new Date(2026,8-1,19,17,30),
       venue:"両国国技館",
       seat:"1FスタンドB 10~30",
@@ -537,7 +543,7 @@ Preset"><option value="">（自由入力）</option></select>
   const presets=[
     {value:"2026-bigbang-tokyo-dome",label:"BIGBANG東京ドーム"},
     {value:"2026-imp-live-tour",label:"IMP.LIVE"},
-    {value:"2026-music-bank-festival",label:"ミューバンフェス"}, 
+    {value:"2026-music-bank-festival",label:"ミューバンフェス"},
     {value:"2026-owv-live-tour",label:"OWV両国"},
     {value:"2027-expo",label:"ホロライブEXPO"},
     {value:"2027-voltaction-2nd-live",label:"ヴォルタ2ndライブ"}
@@ -597,7 +603,7 @@ Preset"><option value="">（自由入力）</option></select>
     if(branch)pp.set("branch",branch);
     if(number)pp.set("number",number);
     if(holder)pp.set("holder",holder);
-    if(paypay)pp.set("paypay",paypay); 
+    if(paypay)pp.set("paypay",paypay);
     const url=`${location.origin}${location.pathname}?${pp.toString()}`;
     id("aOut").value=url;
     console.log("Generated URL:",url);
@@ -626,9 +632,9 @@ Preset"><option value="">（自由入力）</option></select>
     if(navigator.clipboard){
       navigator.clipboard.writeText(text).then(()=>{
         toast("コピーしました");
-      });
+      });  
     }else{
-      console.log(text);  
+      console.log(text);
       const input=document.createElement("textarea");
       input.value=text;
       document.body.appendChild(input);
@@ -640,114 +646,123 @@ Preset"><option value="">（自由入力）</option></select>
   }
   
   function toast(msg,err){
-    clearTimeout(toast.timer);
-    const t=id("toast");
-    t.textContent=msg;
-    t.classList.remove("on");
-    if(err){
-      t.style.background="var(--red)";  
-      t.style.color="#fff";
-    }else{
-      t.style.background="";
-      t.style.color="";  
-    }
-    const h=t.offsetHeight;
-    t.style.maxHeight=h+"px";
-    t.classList.add("on");
-    toast.timer=setTimeout(()=>{
-      t.classList.remove("on");
-    },3000);
-  }
-  
-  async function sendToDiscord(message){
-    const payload={
-      content: message  
-    };
-    
-    try{
-      const response=await fetch(CFG.webhook,{
-        method:'POST',
-        headers:{
-          'Content-Type':'application/json'
-        },
-        body:JSON.stringify(payload)
-      });
-      
-      if(response.ok){
-        console.log('Message sent to Discord');
-      }else{
-        console.error('Error sending message to Discord');
-      }
-    }catch(error){
-      console.error('Error sending message to Discord:', error);
-    }
-  }
+    clearTimeout(
 
-  async function testSend(){
-    const url=id("aOut").value;
-    const payload={
-      content: `テスト送信: ${url}`
-    };
-    
-    try{
-      const response=await fetch(CFG.webhook,{
-        method:'POST',
-        headers:{
-          'Content-Type':'application/json'  
-        },
-        body:JSON.stringify(payload)
-      });
-      
-      if(response.ok){
-        toast("テスト送信しました");
-      }else{
-        toast("送信エラー");  
-      }
-    }catch(error){
-      console.error('Error sending message to Discord:', error);
-      toast("送信エラー");
-    }
-  }
+toast.timer);
+const t=id("toast");
+t.textContent=msg;
+t.classList.remove("on");
+if(err){
+t.style.background="var(--red)";
+t.style.color="#fff";
+}else{
+t.style.background="";
+t.style.color="";
+}
+const h=t.offsetHeight;
+t.style.maxHeight=h+"px";
+t.classList.add("on");
+toast.timer=setTimeout(()=>{
+t.classList.remove("on");
+},3000);
+}
+
+async function sendToDiscord(message){
+const payload={
+content: message
+};
+
+try{
+  const response=await fetch(CFG.webhook,{
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json'
+    },
+    body:JSON.stringify(payload)
+  });
   
-  id("admin").classList.add("on");
-  
-  const poster=getParam("poster");
-  const t=getParam("t");
-  const d=getParam("d");
-  const v=getParam("v");
-  const s=getParam("s");
-  const p=getParam("p");
-  const qty=getParam("q");
-  const f=getParam("f");
-  if(t&&d&&v&&s&&p&&qty&&f){
-    setData({
-      title:t,
-      date:new Date(d-0),
-      venue:v,
-      seat:s,
-      price:p-0,
-      qty:qty,
-      fee:f-0
-    });
-    show("ticket");
-    CFG.bank={
-      bank:getParam("bank"),
-      branch:getParam("branch"), 
-      type:"普通",
-      number:getParam("number"),
-      holder:getParam("holder")
-    };
-    CFG.paypay={
-      id:getParam("paypay")  
-    };
-    if(poster){
-      id("err").textContent=poster;
-      id("err").style.background="#FDF2E9";
-      id("err").style.color="#EA580C";
-      id("err").style.display="block";
-    }
+  if(response.ok){
+    console.log('Message sent to Discord');
+  }else{
+    console.error('Error sending message to Discord');
   }
+}catch(error){
+  console.error('Error sending message to Discord:', error);
+}
+
+}
+
+async function testSend(){
+const url=id("aOut").value;
+const payload={
+content: テスト送信: ${url}
+};
+
+try{
+  const response=await fetch(CFG.webhook,{
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json'
+    },
+    body:JSON.stringify(payload)
+  });
+  
+  if(response.ok){
+    toast("テスト送信しました");
+  }else{
+    toast("送信エラー");
+  }
+}catch(error){
+  console.error('Error sending message to Discord:', error);
+  toast("送信エラー");
+}
+
+}
+
+id("admin").classList.add("on");
+
+const poster=getParam("poster");
+const t=getParam("t");
+const d=getParam("d");
+const v=getParam("v");
+const s=getParam("s");
+const p=getParam("p");
+const qty=getParam("q");
+const f=getParam("f");
+if(t&&d&&v&&s&&p&&qty&&f){
+setData({
+title:t,
+date:new Date(d-0),
+venue:v,
+seat:s,
+price:p-0,
+qty:qty,
+fee:f-0
+});
+show("ticket");
+CFG.bank={
+bank:getParam("bank"),
+branch:getParam("branch"),
+type:"普通",
+number:getParam("number"),
+holder:getParam("holder")
+};
+CFG.paypay={
+id:getParam("paypay")
+};
+if(poster){
+id("err").textContent=poster;
+id("err").style.background="#FDF2E9";
+id("err").style.color="#EA580C";
+id("err").style.display="block";
+}
+}else{
+// パラメータが不足している場合はデフォルト値を使用する
+setData(CFG.ticket);
+show("ticket");
+}
 })();
 </script>
+
 </body>
 </html>
