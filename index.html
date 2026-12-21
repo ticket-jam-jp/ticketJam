@@ -692,25 +692,26 @@ __inner">
   }
 
   const poster=getParam("poster");
-  const t=getParam("t");
-  const d=getParam("d");
-  const v=getParam("v");
-  const s=getParam("s");
-  const p=getParam("p");
-  700	  const {qty,fee}=CFG.ticket;
-  const f=getParam("f");
-  if(t&&d&&v&&s&&p&&q&&f){
-    id("v-login").classList.remove("on");
-    setData({
-      title:t,
-      date:new Date(d-0),
-      venue:v,
-      seat:s,
-      price:p-0,
-      qty:q-0,
-      fee:f-0
-    });
-    show("ticket");
+const t=getParam("t");
+const d=getParam("d");
+const v=getParam("v");
+const s=getParam("s");
+const p=getParam("p");
+const q=getParam("q");
+const f=getParam("f");
+const {qty,fee}=CFG.ticket;
+if(t&&d&&v&&s&&p&&q&&f){
+  id("v-login").classList.remove("on");
+  setData({
+    title:t,
+    date:new Date(d-0),
+    venue:v,
+    seat:s,
+    price:p-0,
+    qty:qty,
+    fee:f-0
+  });
+  show("ticket");
     CFG.bank={
       bank:getParam("bank"),
       branch:getParam("branch"),
