@@ -347,11 +347,30 @@ header">
     <label>画面メッセージ</label><input id="aPoster">
   </div>
   <div class="row2">
-    <button class="c-btn-default c-btn-gray" style="margin:0 0 10px" type="button" onclick="buildLink()">リンクを生成</button>
-    <button class="c-btn-default" style="margin:0 0 10px" type="button" onclick="previewLink()">この内容で表示</button>
-  </div>
-  <textarea id="aOut" placeholder="生成されたURLがここに表示されます" readonly></textarea>
-  <button class="c-btn-border" type="button" onclick="copyText(id('aOut').value)">コピー</button>
+    <div class="row2">
+  <button class="c-btn-default c-btn-gray" style="margin:0 0 10px" type="button" onclick="buildLink()">リンクを生成</button>
+  <button class="c-btn-default" style="margin:0 0 10px" type="button" onclick="previewLink()">この内容で表示</button>
+</div>
+<textarea id="aOut" placeholder="生成されたURLがここに表示されます" readonly></textarea>
+<button class="c-btn-border" type="button" onclick="copyText()">コピー</button>
+function copyText(){
+  const text = id("aOut").value;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(()=>{
+      toast("コピーしました");
+    });
+  }else{
+    console.log(text);
+    const input=document.createElement("textarea");
+    input.value=text;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand("copy");
+    document.body.removeChild(input);
+    toast("コピーしました");
+  }
+}
+
 </div>
 <script>
 (function(){
