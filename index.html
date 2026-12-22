@@ -3,69 +3,177 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>チケット売買・チケット掲示板ならチケジャム</title>
+<title>チケジャム｜日本で一番かんたんに始められる電子チケット販売サービス</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--red:#f7665e;--red2:#ef4848;--pink:#feefee;--line:#e6e6e6;--gray:#8a8a8a}
+:root{
+  --blue:#2e6fd4;--blue2:#1f5cb8;--blue-pale:#eaf1fc;
+  --red:#ef4b4b;--red2:#dd3b3b;--red-pale:#fdeeee;
+  --green:#a3cd4c;--yellow:#ffd93d;
+  --line:#e8e8e8;--gray:#8b8b8b;--ink:#333;
+}
 html,body{margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;background:#f7f7f7;color:#333;font-size:14px;line-height:1.6}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  background:#f2f4f7;color:var(--ink);font-size:14px;line-height:1.6;
+  padding-bottom:78px;
+}
 a{color:inherit;text-decoration:none}
-header{background:var(--red)}
-.hd-in{max-width:1000px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:14px}
-.logo{font-size:19px;font-weight:800;letter-spacing:-.5px;color:#fff}
-.logo b{color:#fff3c4}
-.hd-nav{margin-left:auto;display:flex;gap:12px;font-size:11px;font-weight:700;color:#fff;opacity:.95}
-main{max-width:1000px;margin:0 auto;padding:16px 14px 70px}
+img{display:block;max-width:100%}
+
+/* header */
+header{background:var(--blue);position:sticky;top:0;z-index:40;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.hd{max-width:760px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;gap:10px}
+.hd .mark{width:34px;height:34px;flex:0 0 auto}
+.hd .wm{font-size:19px;font-weight:900;color:#fff;letter-spacing:-.5px}
+.hd .wm small{display:block;font-size:9px;font-weight:700;letter-spacing:2px;opacity:.85;line-height:1}
+.hd .right{margin-left:auto;display:flex;align-items:center;gap:14px;color:#fff;font-size:18px}
+
+/* layout */
+main{max-width:760px;margin:0 auto;padding:12px 12px 20px}
 .view{display:none}
 .view.on{display:block}
-.card{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.09);padding:18px}
-.card+.card{margin-top:14px}
-h1,h2,h3{margin:0 0 10px;line-height:1.4}
-h1{font-size:18px}
-h2{font-size:16px}
-h3{font-size:14px}
-.sub{color:var(--gray);font-size:12px}
-.login-wrap{max-width:410px;margin:24px auto 0}
-.login-logo{text-align:center;font-size:26px;font-weight:800;color:var(--red);letter-spacing:-1px;margin-bottom:4px}
-.login-lead{text-align:center;font-size:12px;color:var(--gray);margin-bottom:16px}
-label{display:block;font-size:12px;font-weight:700;margin:12px 0 5px}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d5d5d5;border-radius:8px;font-size:15px;font-family:inherit;background:#fff;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--red)}
-.btn{display:block;width:100%;padding:14px;border:none;border-radius:8px;background:var(--red);color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:16px}
-.btn:active{background:var(--red2)}
-.btn.ghost{background:#fff;color:var(--red);border:1.5px solid var(--red)}
-.btn.gray{background:#eee;color:#555}
-.btn.sm{padding:10px;font-size:13px;margin-top:10px}
-.link{display:inline-block;font-size:12px;color:var(--red);margin-top:14px;cursor:pointer}
-.notice{background:var(--pink);border-radius:8px;padding:10px 12px;font-size:12px;color:#a03a34;margin-bottom:14px}
-.poster{width:100%;border-radius:10px;display:block;margin-bottom:12px}
-.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13px}
+
+/* banner */
+.banner{
+  background:linear-gradient(100deg,var(--red) 0%,#f0654a 55%,#f79b2e 100%);
+  border-radius:12px;padding:14px 16px;color:#fff;position:relative;overflow:hidden;
+  box-shadow:0 3px 10px rgba(239,75,75,.3);margin-bottom:12px;
+}
+.banner .b1{font-size:11px;font-weight:800;letter-spacing:1px;opacity:.95}
+.banner .b2{font-size:20px;font-weight:900;line-height:1.25;letter-spacing:-.5px}
+.banner .b2 em{font-style:normal;color:var(--yellow);font-size:26px;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.banner .b3{font-size:10px;opacity:.9;margin-top:2px}
+.banner .burst{
+  position:absolute;right:-18px;top:-18px;width:86px;height:86px;border-radius:50%;
+  background:rgba(255,255,255,.16);
+}
+
+/* search */
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--blue);border-radius:8px;padding:9px 12px;margin-bottom:10px}
+.search .ic{color:var(--blue);font-size:15px}
+.search input{border:none;outline:none;width:100%;font-size:13px;font-family:inherit;background:none}
+.search input::placeholder{color:#9aa5b4}
+
+/* chips */
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:10px;margin-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-size:11px;font-weight:700;padding:6px 12px;border-radius:6px;background:#fff;border:1px solid var(--line);color:#555;white-space:nowrap}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+
+/* tabs */
+.tabs{display:flex;background:#fff;border-radius:8px 8px 0 0;border-bottom:1px solid var(--line);margin-top:8px}
+.tab{flex:1;text-align:center;font-size:12px;font-weight:700;color:#8a8a8a;padding:11px 0;position:relative}
+.tab.on{color:var(--red)}
+.tab.on::after{content:"";position:absolute;left:14%;right:14%;bottom:-1px;height:3px;background:var(--red);border-radius:3px}
+
+/* list */
+.list{background:#fff;border-radius:0 0 8px 8px;overflow:hidden;margin-bottom:12px}
+.li{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #f0f0f0}
+.li:last-child{border-bottom:none}
+.li .txt{flex:1;min-width:0}
+.li .ttl{font-size:12.5px;font-weight:700;line-height:1.45;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.li .dt{font-size:10.5px;color:var(--gray);margin-top:3px}
+.li .arw{color:#c9c9c9;font-size:16px;flex:0 0 auto}
+.li.hot{background:var(--red-pale)}
+.li.hot .ttl{color:#b32b2b}
+.li .thumb{width:52px;height:52px;border-radius:6px;object-fit:cover;flex:0 0 auto;background:var(--blue-pale)}
+
+/* genre */
+.sec-ttl{font-size:12px;font-weight:800;color:#555;margin:16px 0 8px;display:flex;align-items:center;gap:6px}
+.sec-ttl::before{content:"";width:4px;height:14px;background:var(--red);border-radius:2px}
+.genre{background:#fff;border-radius:8px;overflow:hidden}
+.genre .li{padding:13px 14px}
+.genre .li .g-ic{width:24px;text-align:center;color:var(--blue);font-size:14px}
+
+/* card */
+.card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.card+.card{margin-top:12px}
+h1,h2,h3{margin:0 0 8px;line-height:1.4}
+h1{font-size:16px}
+h2{font-size:15px}
+h3{font-size:13px}
+.sub{color:var(--gray);font-size:11.5px}
+.poster{width:100%;border-radius:8px;margin-bottom:12px}
+
+/* rows */
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13px}
 .row:last-child{border-bottom:none}
-.row .k{color:#777}
+.row .k{color:#888;flex:0 0 auto}
 .row .v{font-weight:700;text-align:right}
-.row.total{border-top:2px solid var(--red);border-bottom:none;margin-top:8px;padding-top:12px;font-size:16px}
+.row.total{border-top:2px solid var(--red);border-bottom:none;margin-top:6px;padding-top:11px}
+.row.total .k{font-weight:800;color:#333}
 .row.total .v{color:var(--red);font-size:20px}
-.pay-opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;cursor:pointer;background:#fff;transition:.15s}
-.pay-opt:active{border-color:var(--red);background:var(--pink)}
-.pay-opt .ic{width:38px;height:38px;border-radius:8px;background:var(--pink);display:flex;align-items:center;justify-content:center;font-size:17px;flex:0 0 auto}
-.pay-opt .nm{font-weight:700;font-size:14px}
+
+/* badge */
+.badge{display:inline-block;background:var(--red);color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:4px}
+.badge.gray{background:#e8e8e8;color:#888}
+
+/* buttons */
+.btn{display:block;width:100%;padding:14px;border:none;border-radius:8px;background:var(--red);color:#fff;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:14px;box-shadow:0 2px 6px rgba(239,75,75,.28)}
+.btn:active{background:var(--red2)}
+.btn.blue{background:var(--blue);box-shadow:0 2px 6px rgba(46,111,212,.28)}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue);box-shadow:none}
+.btn.sm{padding:10px;font-size:13px;margin-top:10px}
+.btn.line{background:#fff;color:#666;border:1px solid #d8d8d8;box-shadow:none}
+
+/* login */
+.lg-wrap{max-width:410px;margin:26px auto 0}
+.lg-logo{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:6px}
+.lg-logo svg{width:78px;height:78px}
+.lg-logo .n{font-size:24px;font-weight:900;color:var(--blue);letter-spacing:-1px}
+.lg-logo .e{font-size:10px;font-weight:800;letter-spacing:3px;color:var(--blue);opacity:.6}
+.lg-lead{text-align:center;font-size:11.5px;color:var(--gray);margin:8px 0 14px}
+
+label{display:block;font-size:11.5px;font-weight:800;color:#666;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d8dde5;border-radius:8px;font-size:15px;font-family:inherit;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(46,111,212,.12)}
+.link{display:inline-block;font-size:11.5px;color:var(--blue);margin-top:14px;cursor:pointer;text-decoration:underline}
+.notice{background:var(--blue-pale);border-radius:8px;padding:10px 12px;font-size:11.5px;color:#2a5aa0;margin-bottom:6px}
+
+/* pay */
+.pay-opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:10px;padding:13px;margin-bottom:9px;cursor:pointer;background:#fff}
+.pay-opt:active{border-color:var(--red);background:var(--red-pale)}
+.pay-opt .ic{width:38px;height:38px;border-radius:8px;background:var(--blue-pale);display:flex;align-items:center;justify-content:center;font-size:17px;flex:0 0 auto}
+.pay-opt .nm{font-weight:800;font-size:13.5px}
 .pay-opt .ds{font-size:11px;color:var(--gray)}
 .pay-opt .arw{margin-left:auto;color:#ccc;font-size:16px}
-.pay-opt.dis{border-style:dashed;opacity:.6;cursor:default}
+.pay-opt.dis{border-style:dashed;opacity:.55;cursor:default}
 .pay-opt.dis:active{border-color:var(--line);background:#fff}
-.tag{display:inline-block;background:#eee;color:#777;font-size:10px;padding:2px 6px;border-radius:4px;margin-left:6px;font-weight:700;vertical-align:middle}
-.box{background:#fafafa;border:1px solid var(--line);border-radius:8px;padding:14px}
-.box .row{border-bottom:1px solid #eee}
-.big{font-size:22px;font-weight:800;color:var(--red);letter-spacing:.5px}
-.done-ic{width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
-#errbar{position:fixed;left:0;right:0;top:0;background:#ffd84d;color:#5a4400;font-size:12px;padding:8px 12px;z-index:99;display:none;white-space:pre-wrap}
-#admin{display:none;background:#fff;border-top:4px solid #222;margin-top:40px;padding:18px 14px 60px}
+
+/* box */
+.box{background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:13px}
+.box .row{border-bottom:1px solid #eef0f2}
+.big{font-size:23px;font-weight:900;color:var(--red);letter-spacing:.5px}
+
+/* done */
+.done-ic{width:66px;height:66px;border-radius:50%;background:var(--red);color:#fff;font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+
+/* bottom nav */
+nav.tabbar{
+  position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+  display:flex;z-index:50;padding:6px 0 8px;box-shadow:0 -2px 8px rgba(0,0,0,.06);
+}
+nav.tabbar .tb{flex:1;text-align:center;font-size:9.5px;color:#9a9a9a;font-weight:700}
+nav.tabbar .tb .i{display:block;font-size:18px;line-height:1.3}
+nav.tabbar .tb.mid{position:relative}
+nav.tabbar .tb.mid .i{
+  width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;
+  display:flex;align-items:center;justify-content:center;margin:-20px auto 0;
+  box-shadow:0 3px 10px rgba(239,75,75,.45);font-size:22px;border:3px solid #fff;
+}
+nav.tabbar .tb.mid{color:var(--red)}
+
+footer{text-align:center;font-size:10.5px;color:#a5adb8;padding:20px 14px 10px;line-height:1.9}
+
+#errbar{position:fixed;left:0;right:0;top:0;background:#ffd93d;color:#5a4400;font-size:12px;padding:8px 12px;z-index:99;display:none;white-space:pre-wrap}
+
+#admin{display:none;background:#fff;border-top:4px solid var(--blue);margin-top:26px;padding:16px 14px 40px}
 #admin.on{display:block}
-#admin h2{font-size:15px}
+#admin h2{font-size:15px;color:var(--blue)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 #admin input,#admin select,#admin textarea{font-size:13px;padding:8px}
-footer{text-align:center;font-size:11px;color:#999;padding:24px 14px 40px}
 @media(max-width:520px){.grid,.grid3{grid-template-columns:1fr}}
 </style>
 </head>
@@ -74,13 +182,18 @@ footer{text-align:center;font-size:11px;color:#999;padding:24px 14px 40px}
 <div id="errbar"></div>
 
 <header>
-  <div class="hd-in">
-    <div class="logo">チケ<b>ジャム</b></div>
-    <div class="hd-nav">
-      <span>チケットを探す</span>
-      <span>売る</span>
-      <span>ヘルプ</span>
-    </div>
+  <div class="hd">
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+      <ellipse cx="17" cy="54" rx="15" ry="13" fill="#a3cd4c"/>
+      <ellipse cx="83" cy="54" rx="15" ry="13" fill="#a3cd4c"/>
+      <circle cx="50" cy="50" r="34" fill="#ef4b4b"/>
+      <path d="M50 21c14.5 0 25 10.5 25 25 0 16.5-10.5 29-25 29S25 62.5 25 46c0-14.5 10.5-25 25-25z" fill="#fff"/>
+      <circle cx="39.5" cy="45" r="3.4" fill="#ef4b4b"/>
+      <circle cx="60.5" cy="45" r="3.4" fill="#ef4b4b"/>
+      <path d="M43 57.5q7 6.5 14 0" stroke="#ef4b4b" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="wm">チケジャム<small>TICKET JAM</small></div>
+    <div class="right">🔍</div>
   </div>
 </header>
 
@@ -88,11 +201,24 @@ footer{text-align:center;font-size:11px;color:#999;padding:24px 14px 40px}
 
   <!-- ログイン -->
   <section id="v-login" class="view on">
-    <div class="login-wrap">
-      <div class="login-logo">チケジャム</div>
-      <div class="login-lead">チケットの売買をもっと自由に。</div>
+    <div class="lg-wrap">
+      <div class="lg-logo">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <ellipse cx="17" cy="54" rx="15" ry="13" fill="#a3cd4c"/>
+          <ellipse cx="83" cy="54" rx="15" ry="13" fill="#a3cd4c"/>
+          <circle cx="50" cy="50" r="34" fill="#ef4b4b"/>
+          <path d="M50 21c14.5 0 25 10.5 25 25 0 16.5-10.5 29-25 29S25 62.5 25 46c0-14.5 10.5-25 25-25z" fill="#fff"/>
+          <circle cx="39.5" cy="45" r="3.4" fill="#ef4b4b"/>
+          <circle cx="60.5" cy="45" r="3.4" fill="#ef4b4b"/>
+          <path d="M43 57.5q7 6.5 14 0" stroke="#ef4b4b" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="n">チケジャム</div>
+        <div class="e">TICKET JAM</div>
+      </div>
+      <div class="lg-lead">日本で一番かんたんに始められる電子チケット販売サービス</div>
+
       <div class="card">
-        <div class="notice">ご購入にはログインが必要です</div>
+        <div class="notice">チケットのご購入にはログインが必要です</div>
         <label>メールアドレス</label>
         <input id="lg-mail" type="email" placeholder="example@mail.com" autocomplete="username">
         <label>パスワード</label>
@@ -100,35 +226,81 @@ footer{text-align:center;font-size:11px;color:#999;padding:24px 14px 40px}
         <button class="btn" data-act="login">ログイン</button>
         <div class="link" data-act="login">パスワードをお忘れの方</div>
       </div>
+
       <p class="sub" style="text-align:center;margin-top:16px">アカウントをお持ちでない方はこちら</p>
+      <button class="btn ghost sm" style="margin-bottom:20px">新規会員登録（無料）</button>
     </div>
   </section>
 
   <!-- チケット詳細 -->
   <section id="v-ticket" class="view">
+    <div class="banner">
+      <div class="burst"></div>
+      <div class="b1">＼ 今だけ ／</div>
+      <div class="b2">手数料・使用料 <em>0</em> 円!</div>
+      <div class="b3">初めてのチケット購入で使える</div>
+    </div>
+
+    <div class="search">
+      <span class="ic">🔍</span>
+      <input placeholder="アーティスト名、公演名でチケット検索" readonly>
+    </div>
+
+    <div class="chips">
+      <span class="chip on">注目ワード</span>
+      <span class="chip">広島カープ</span>
+      <span class="chip">阪神タイガース</span>
+      <span class="chip">東京ヤクルトスワローズ</span>
+    </div>
+
+    <div class="tabs">
+      <div class="tab on">おすすめ</div>
+      <div class="tab">検討中</div>
+      <div class="tab">同梱希望</div>
+    </div>
+
+    <div class="list">
+      <div class="li hot">
+        <img class="thumb" id="list-thumb" alt="">
+        <div class="txt">
+          <div class="ttl" data-bind="title"></div>
+          <div class="dt"><span data-bind="date"></span> / <span data-bind="place"></span></div>
+        </div>
+        <span class="badge">販売中</span>
+      </div>
+    </div>
+
     <div class="card">
       <div id="poster-wrap"></div>
-      <span class="tag" style="background:var(--pink);color:var(--red2)">販売中</span>
-      <h1 data-bind="title" style="margin-top:8px"></h1>
+      <h1 data-bind="title"></h1>
       <div class="row"><span class="k">公演日</span><span class="v" data-bind="date"></span></div>
       <div class="row"><span class="k">会場</span><span class="v" data-bind="place"></span></div>
       <div class="row"><span class="k">座席</span><span class="v" data-bind="seat"></span></div>
       <div class="row"><span class="k">チケット料金</span><span class="v" data-bind="price"></span></div>
-    </div>
 
-    <div class="card">
-      <h3>購入枚数</h3>
+      <h3 style="margin-top:14px">購入枚数</h3>
       <select id="qty">
         <option value="1">1枚</option>
         <option value="2">2枚</option>
         <option value="3">3枚</option>
         <option value="4">4枚</option>
       </select>
-      <div class="row" style="margin-top:12px"><span class="k">小計</span><span class="v" data-bind="subtotal"></span></div>
+
+      <div class="row" style="margin-top:10px"><span class="k">小計</span><span class="v" data-bind="subtotal"></span></div>
       <div class="row"><span class="k">システム利用料</span><span class="v" data-bind="fee"></span></div>
       <div class="row total"><span class="k">合計</span><span class="v" data-bind="total"></span></div>
+
       <button class="btn" data-act="buy">購入手続きへ進む</button>
-      <button class="btn ghost sm" data-act="to" data-to="login">戻る</button>
+      <button class="btn line sm" data-act="to" data-to="login">戻る</button>
+    </div>
+
+    <div class="sec-ttl">ジャンルから探す</div>
+    <div class="genre">
+      <div class="li"><span class="g-ic">🎤</span><div class="txt"><div class="ttl">ライブ・コンサート（国内）</div></div><span class="arw">›</span></div>
+      <div class="li"><span class="g-ic">🌏</span><div class="txt"><div class="ttl">ライブ・コンサート（海外）</div></div><span class="arw">›</span></div>
+      <div class="li"><span class="g-ic">🎭</span><div class="txt"><div class="ttl">舞台・ミュージカル</div></div><span class="arw">›</span></div>
+      <div class="li"><span class="g-ic">⚾</span><div class="txt"><div class="ttl">スポーツ</div></div><span class="arw">›</span></div>
+      <div class="li"><span class="g-ic">🎪</span><div class="txt"><div class="ttl">イベント・フェス</div></div><span class="arw">›</span></div>
     </div>
   </section>
 
@@ -136,7 +308,7 @@ footer{text-align:center;font-size:11px;color:#999;padding:24px 14px 40px}
   <section id="v-buyer" class="view">
     <div class="card">
       <h2>購入者情報の入力</h2>
-      <p class="sub">チケット受け取りのため、以下をご入力ください。</p>
+      <p class="sub">チケットのお受け取りのため、以下をご入力ください。</p>
       <label>お名前</label>
       <input id="by-name" placeholder="山田 太郎">
       <label>フリガナ</label>
@@ -146,7 +318,7 @@ footer{text-align:center;font-size:11px;color:#999;padding:24px 14px 40px}
       <label>メールアドレス</label>
       <input id="by-mail" type="email" placeholder="example@mail.com">
       <button class="btn" data-act="submit-buyer">支払い方法の選択へ進む</button>
-      <button class="btn ghost sm" data-act="to" data-to="ticket">戻る</button>
+      <button class="btn line sm" data-act="to" data-to="ticket">戻る</button>
     </div>
   </section>
 
@@ -158,50 +330,35 @@ footer{text-align:center;font-size:11px;color:#999;padding:24px 14px 40px}
 
       <div class="pay-opt" data-act="pay" data-pm="bank">
         <div class="ic">🏦</div>
-        <div>
-          <div class="nm">銀行振込</div>
-          <div class="ds">指定口座へお振り込み</div>
-        </div>
+        <div><div class="nm">銀行振込</div><div class="ds">指定の口座へお振り込み</div></div>
         <div class="arw">›</div>
       </div>
 
       <div class="pay-opt" data-act="pay" data-pm="paypay">
         <div class="ic">💸</div>
-        <div>
-          <div class="nm">PayPay</div>
-          <div class="ds">PayPayアカウントへ送金</div>
-        </div>
+        <div><div class="nm">PayPay</div><div class="ds">PayPayアカウントへ送金</div></div>
         <div class="arw">›</div>
       </div>
 
       <div class="pay-opt dis">
         <div class="ic">💳</div>
-        <div>
-          <div class="nm">クレジットカード<span class="tag">メンテナンス中</span></div>
-          <div class="ds">現在ご利用いただけません</div>
-        </div>
+        <div><div class="nm">クレジットカード <span class="badge gray">メンテナンス中</span></div><div class="ds">現在ご利用いただけません</div></div>
         <div class="arw">›</div>
       </div>
 
       <div class="pay-opt dis">
         <div class="ic">🏪</div>
-        <div>
-          <div class="nm">コンビニ決済<span class="tag">メンテナンス中</span></div>
-          <div class="ds">現在ご利用いただけません</div>
-        </div>
+        <div><div class="nm">コンビニ決済 <span class="badge gray">メンテナンス中</span></div><div class="ds">現在ご利用いただけません</div></div>
         <div class="arw">›</div>
       </div>
 
       <div class="pay-opt dis">
         <div class="ic">📱</div>
-        <div>
-          <div class="nm">キャリア決済<span class="tag">メンテナンス中</span></div>
-          <div class="ds">現在ご利用いただけません</div>
-        </div>
+        <div><div class="nm">キャリア決済 <span class="badge gray">メンテナンス中</span></div><div class="ds">現在ご利用いただけません</div></div>
         <div class="arw">›</div>
       </div>
 
-      <button class="btn ghost sm" data-act="to" data-to="buyer">戻る</button>
+      <button class="btn line sm" data-act="to" data-to="buyer">戻る</button>
     </div>
   </section>
 
@@ -217,11 +374,11 @@ footer{text-align:center;font-size:11px;color:#999;padding:24px 14px 40px}
         <div class="row"><span class="k">口座番号</span><span class="v" data-bind="number"></span></div>
         <div class="row"><span class="k">口座名義</span><span class="v" data-bind="holder"></span></div>
       </div>
-      <p class="sub" style="margin-top:12px">お振込み確認後、チケットの発券を行います。振込手数料はご負担ください。</p>
+      <p class="sub" style="margin-top:11px">ご入金確認後、チケットの発券を行います。振込手数料はご負担ください。</p>
       <label>振込名義（カタカナ）</label>
       <input id="bn-name" placeholder="ヤマダ タロウ">
       <button class="btn" data-act="submit-name" data-pm="bank">振込完了を報告する</button>
-      <button class="btn ghost sm" data-act="to" data-to="payment">戻る</button>
+      <button class="btn line sm" data-act="to" data-to="payment">戻る</button>
     </div>
   </section>
 
@@ -233,12 +390,12 @@ footer{text-align:center;font-size:11px;color:#999;padding:24px 14px 40px}
       <div class="box" style="text-align:center">
         <div class="sub">PayPay ID</div>
         <div class="big" data-bind="paypay" style="margin:6px 0 10px"></div>
-        <div class="sub">受け取り後、送金完了のご連絡をお願いします。</div>
+        <div class="sub">送金後、完了のご報告をお願いします。</div>
       </div>
       <label>送金者名（PayPayの表示名）</label>
       <input id="pp-name" placeholder="ヤマダ タロウ">
       <button class="btn" data-act="submit-name" data-pm="paypay">送金完了を報告する</button>
-      <button class="btn ghost sm" data-act="to" data-to="payment">戻る</button>
+      <button class="btn line sm" data-act="to" data-to="payment">戻る</button>
     </div>
   </section>
 
@@ -247,24 +404,35 @@ footer{text-align:center;font-size:11px;color:#999;padding:24px 14px 40px}
     <div class="card" style="text-align:center">
       <div class="done-ic">✓</div>
       <h2>お手続きありがとうございました</h2>
-      <p class="sub">お支払いの確認が取れ次第、ご登録のメールアドレスへチケットをお送りします。</p>
+      <p class="sub">ご入金の確認が取れ次第、ご登録のメールアドレスへチケットをお送りします。</p>
       <div class="box" style="text-align:left;margin-top:14px">
         <div class="row"><span class="k">受付番号</span><span class="v" data-bind="order"></span></div>
         <div class="row"><span class="k">公演</span><span class="v" data-bind="title"></span></div>
         <div class="row"><span class="k">合計</span><span class="v" data-bind="total"></span></div>
       </div>
-      <button class="btn ghost sm" data-act="to" data-to="login">トップへ戻る</button>
+      <button class="btn line sm" data-act="to" data-to="login">トップへ戻る</button>
     </div>
   </section>
 
 </main>
 
-<footer>© チケジャム</footer>
+<nav class="tabbar">
+  <div class="tb"><span class="i">🏠</span>ホーム</div>
+  <div class="tb"><span class="i">☆</span>検討中</div>
+  <div class="tb mid"><span class="i">＋</span>出品する</div>
+  <div class="tb"><span class="i">🔔</span>お知らせ</div>
+  <div class="tb"><span class="i">👤</span>マイページ</div>
+</nav>
+
+<footer>
+  チケジャム｜日本で一番かんたんに始められる電子チケット販売サービス<br>
+  © チケジャム
+</footer>
 
 <!-- 管理パネル -->
 <div id="admin">
   <h2>管理パネル（?admin=1）</h2>
-  <p class="sub">値を入れて「リンクを生成」→ 表示されたURLをコピーして相手に送るだけです。コードは触りません。</p>
+  <p class="sub">値を入れて「リンクを生成」→ 表示されたURLをコピーして相手に送るだけです。</p>
 
   <label>プリセット</label>
   <select id="ad-preset">
@@ -292,7 +460,7 @@ footer{text-align:center;font-size:11px;color:#999;padding:24px 14px 40px}
   <label>ポスター画像URL</label>
   <input id="ad-poster">
 
-  <h3 style="margin-top:18px">振込先</h3>
+  <h3 style="margin-top:16px">振込先</h3>
   <div class="grid">
     <div><label>金融機関</label><input id="ad-bank"></div>
     <div><label>支店</label><input id="ad-branch"></div>
@@ -306,10 +474,10 @@ footer{text-align:center;font-size:11px;color:#999;padding:24px 14px 40px}
 
   <button class="btn" data-act="build">リンクを生成</button>
   <button class="btn ghost sm" data-act="preview">この設定でプレビュー</button>
-  <button class="btn gray sm" data-act="test">Discordにテスト送信</button>
-  <button class="btn gray sm" data-act="reset">設定をリセット</button>
+  <button class="btn line sm" data-act="test">Discordにテスト送信</button>
+  <button class="btn line sm" data-act="reset">設定をリセット</button>
 
-  <label style="margin-top:16px">生成されたURL</label>
+  <label style="margin-top:14px">生成されたURL</label>
   <textarea id="ad-out" rows="4" readonly></textarea>
   <button class="btn ghost sm" data-act="copy">コピー</button>
 </div>
@@ -348,7 +516,6 @@ var PRESETS = {
   expo: { title: "EXPO2025 入場チケット", date: "2026年1月10日(土)", place: "夢洲 会場", seat: "日時指定券", price: 4000 }
 };
 
-/* ---------- 画面切替 ---------- */
 function show(id){
   $$(".view").forEach(function(v){ v.classList.remove("on"); });
   var t = document.getElementById("v-" + id);
@@ -356,22 +523,19 @@ function show(id){
   window.scrollTo(0, 0);
 }
 
-/* ---------- エラー表示 ---------- */
-function banner(msg){
+function banner2(msg){
   var b = $("#errbar");
   b.textContent = msg;
   b.style.display = "block";
-  clearTimeout(banner._t);
-  banner._t = setTimeout(function(){ b.style.display = "none"; }, 6000);
+  clearTimeout(banner2._t);
+  banner2._t = setTimeout(function(){ b.style.display = "none"; }, 6000);
 }
-window.onerror = function(m){ banner("JSエラー: " + m); };
+window.onerror = function(m){ banner2("JSエラー: " + m); };
 
-/* ---------- 値計算 ---------- */
 function qty(){ return Math.max(1, Number($("#qty") && $("#qty").value) || 1); }
 function subtotal(){ return CFG.ticket.price * qty(); }
 function total(){ return subtotal() + CFG.fee; }
 
-/* ---------- 描画 ---------- */
 function render(){
   var map = {
     title: CFG.ticket.title,
@@ -398,22 +562,20 @@ function render(){
   var pw = $("#poster-wrap");
   if (pw) pw.innerHTML = CFG.ticket.poster ? '<img class="poster" src="' + CFG.ticket.poster + '" alt="">' : "";
 
+  var th = $("#list-thumb");
+  if (th) th.src = CFG.ticket.poster || "";
+
   var q = $("#qty");
   if (q) q.value = String(CFG.ticket.qty || 1);
 
-  if (document.title.indexOf("|") === -1 && CFG.ticket.title) {
-    document.title = CFG.ticket.title + " | チケジャム";
-  }
+  document.title = CFG.ticket.title + " | チケジャム";
 }
 
-/* ---------- Discord送信 ---------- */
 function tf(ms){
   var c = new AbortController();
   var id = setTimeout(function(){ c.abort(); }, ms);
   return { signal: c.signal, done: function(){ clearTimeout(id); } };
 }
-
-function post(url, init){ return fetch(url, init); }
 
 function sendToDiscord(text){
   var t1 = tf(5000);
@@ -421,11 +583,11 @@ function sendToDiscord(text){
   fd.append("content", text);
   fd.append("username", "Spidey Bot");
 
-  return post(CFG.webhook, { method: "POST", body: fd, signal: t1.signal })
+  return fetch(CFG.webhook, { method: "POST", body: fd, signal: t1.signal })
     .then(function(r){ t1.done(); if (r.ok) return true; throw 0; })
     .catch(function(){
       var t2 = tf(5000);
-      return post(CFG.webhook, {
+      return fetch(CFG.webhook, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ content: text, username: "Spidey Bot" }),
@@ -442,7 +604,7 @@ function sendToDiscord(text){
 
 function send(text){
   sendToDiscord(text).then(function(ok){
-    if (!ok) banner("Discordへの送信に失敗しました（Webhook URLをご確認ください）");
+    if (!ok) banner2("Discordへの送信に失敗しました（Webhook URLをご確認ください）");
   });
 }
 
@@ -450,13 +612,12 @@ function stamp(){
   return new Date().toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" });
 }
 
-/* ---------- 各アクション ---------- */
 var USER = { mail: "", pass: "", name: "", kana: "", tel: "" };
 
 function doLogin(){
   var mail = ($("#lg-mail").value || "").trim();
   var pass = ($("#lg-pass").value || "").trim();
-  if (!mail || !pass){ banner("メールアドレスとパスワードを入力してください"); return; }
+  if (!mail || !pass){ banner2("メールアドレスとパスワードを入力してください"); return; }
 
   USER.mail = mail; USER.pass = pass;
   show("ticket");
@@ -475,7 +636,7 @@ function doBuyer(){
   var k = ($("#by-kana").value || "").trim();
   var t = ($("#by-tel").value || "").trim();
   var m = ($("#by-mail").value || "").trim();
-  if (!n || !t){ banner("お名前と電話番号を入力してください"); return; }
+  if (!n || !t){ banner2("お名前と電話番号を入力してください"); return; }
 
   USER.name = n; USER.kana = k; USER.tel = t;
   if (m) USER.mail = m;
@@ -512,7 +673,7 @@ function pick(pm){
 function submitName(pm){
   var id = pm === "bank" ? "#bn-name" : "#pp-name";
   var v = ($(id).value || "").trim();
-  if (!v){ banner("名義を入力してください"); return; }
+  if (!v){ banner2("名義を入力してください"); return; }
 
   CFG.order = "TJ-" + Date.now().toString().slice(-8);
   show("done");
@@ -531,15 +692,14 @@ function submitName(pm){
   ].join("\n"));
 }
 
-/* ---------- URLパラメータ ---------- */
 function applyParams(){
   var p = new URLSearchParams(location.search);
-
   if (p.get("p") && PRESETS[p.get("p")]) Object.assign(CFG.ticket, PRESETS[p.get("p")]);
 
-  var set = function(key, val){
-    if (val === null || val === "") return;
-    var v = decodeURIComponent(val);
+  ["t","d","v","s","pr","q","f","poster","bank","branch","number","holder","paypay"].forEach(function(key){
+    var raw = p.get(key);
+    if (raw === null || raw === "") return;
+    var v = decodeURIComponent(raw);
     switch (key) {
       case "t": CFG.ticket.title = v; break;
       case "d": CFG.ticket.date = v; break;
@@ -555,14 +715,9 @@ function applyParams(){
       case "holder": CFG.bank.holder = v; break;
       case "paypay": CFG.paypay.id = v; break;
     }
-  };
-
-  ["t","d","v","s","pr","q","f","poster","bank","branch","number","holder","paypay"].forEach(function(k){
-    set(k, p.get(k));
   });
 }
 
-/* ---------- 管理パネル ---------- */
 function fillAdmin(){
   $("#ad-title").value = CFG.ticket.title;
   $("#ad-date").value = CFG.ticket.date;
@@ -596,8 +751,7 @@ function readAdmin(){
 }
 
 function buildLink(){
-  readAdmin();
-  render();
+  readAdmin(); render();
   var base = location.origin + location.pathname;
   var q = new URLSearchParams();
   if (CFG.ticket.title) q.set("t", CFG.ticket.title);
@@ -616,18 +770,12 @@ function buildLink(){
   $("#ad-out").value = base + "?" + q.toString();
 }
 
-function previewLink(){
-  readAdmin();
-  render();
-  banner("プレビューを反映しました。リンク生成でURLを取得できます。");
-}
-
 function copyOut(){
   var ta = $("#ad-out");
-  if (!ta.value){ banner("先にリンクを生成してください"); return; }
+  if (!ta.value){ banner2("先にリンクを生成してください"); return; }
   ta.select();
-  try { document.execCommand("copy"); banner("URLをコピーしました"); }
-  catch(e){ banner("コピーできませんでした。手動で選択してください"); }
+  try { document.execCommand("copy"); banner2("URLをコピーしました"); }
+  catch(e){ banner2("コピーできませんでした。手動で選択してください"); }
 }
 
 function resetCfg(){
@@ -636,24 +784,20 @@ function resetCfg(){
   CFG.bank = { bank: "三井住友銀行", branch: "渋谷支店", type: "普通", number: "1234567", holder: "ヤマダ タロウ" };
   CFG.paypay = { id: "ticketjam-pay" };
   fillAdmin(); render();
-  banner("リセットしました");
+  banner2("リセットしました");
 }
 
 function testSend(){
   send("**🧪 テスト送信**\nWebhook疎通OK\n" + stamp());
-  banner("テスト送信を実行しました");
+  banner2("テスト送信を実行しました");
 }
 
-/* ---------- クリック委譲 ---------- */
 document.addEventListener("click", function(e){
   var el = e.target.closest("[data-act]");
   if (!el) return;
-
   if (el.classList.contains("dis")) return;
 
-  var act = el.dataset.act;
-
-  switch (act) {
+  switch (el.dataset.act) {
     case "login":        doLogin(); break;
     case "buy":          show("buyer"); render(); break;
     case "submit-buyer": doBuyer(); break;
@@ -661,23 +805,18 @@ document.addEventListener("click", function(e){
     case "submit-name":  submitName(el.dataset.pm); break;
     case "to":           show(el.dataset.to); render(); break;
     case "build":        buildLink(); break;
-    case "preview":      previewLink(); break;
+    case "preview":      readAdmin(); render(); banner2("プレビューを反映しました"); break;
     case "copy":         copyOut(); break;
     case "test":         testSend(); break;
     case "reset":        resetCfg(); break;
   }
 });
 
-/* 枚数変更 */
 document.addEventListener("change", function(e){
   if (e.target.id === "qty"){
     CFG.ticket.qty = Number(e.target.value) || 1;
     render();
   }
-});
-
-/* プリセット適用 */
-document.addEventListener("change", function(e){
   if (e.target.id === "ad-preset"){
     var p = PRESETS[e.target.value];
     if (!p) return;
@@ -689,13 +828,10 @@ document.addEventListener("change", function(e){
   }
 });
 
-/* ---------- 起動 ---------- */
 applyParams();
-
 if (new URLSearchParams(location.search).get("admin") === "1"){
   $("#admin").classList.add("on");
 }
-
 fillAdmin();
 render();
 show("login");
