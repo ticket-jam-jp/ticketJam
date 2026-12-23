@@ -120,9 +120,8 @@ table.info .price small{font-size:12px;color:#555;font-weight:700}
 .btn-order{display:block;width:calc(100% - 24px);margin:16px 12px;background:var(--red2);color:#fff;border:none;border-radius:4px;padding:16px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer}
 .btn-order:active{background:#c93a43}
 
-.refund{display:flex;align-items:center;gap:10px;margin:0 12px 16px;border:1.5px dashed #f3a6ac;background:var(--pink);border-radius:6px;padding:12px}
-.refund svg{width:40px;height:40px;flex:0 0 auto}
-.refund span{color:var(--red2);font-size:12.5px;font-weight:800;line-height:1.6}
+.refund{margin:0 12px 16px}
+.refund img{display:block;width:100%}
 
 .links{padding:0 12px 18px;display:grid;gap:10px}
 .links a{color:var(--blue);font-size:12.5px}
@@ -137,21 +136,8 @@ textarea{width:100%;min-height:150px;border:1px solid #ccc;border-radius:4px;pad
 .cmt{background:#f8f8f8;border-radius:6px;padding:10px 12px;font-size:12.5px}
 .cmt .who{font-size:11px;color:#888;margin-bottom:3px}
 
-.assure{text-align:center;padding:6px 0}
-.assure .h{font-size:17px;font-weight:900;margin-bottom:6px}
-.assure .h b{color:var(--red2)}
-.diagram{display:flex;justify-content:center;align-items:center;gap:6px;margin:18px 0;font-size:11px;font-weight:800}
-.diagram .nd{width:76px;text-align:center}
-.diagram .cir{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 4px}
-.diagram .buy .cir{background:#e6f4d8}
-.diagram .sell .cir{background:#e6f4d8}
-.diagram .cen .cir{background:#fde0e2;width:64px;height:64px;font-size:26px}
-.diagram .ar{color:var(--red2);font-size:18px}
-.diagram .ar2{color:#8cc63f;font-size:18px}
-.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}
-.logos .b{border:1px solid #ddd;border-radius:3px;padding:4px 8px;font-size:10px;font-weight:900;background:#fff}
-.b-visa{color:#1a1f71}.b-mc{color:#eb001b}.b-jcb{color:#0e4c96}.b-amx{color:#fff;background:#2e77bc;border-color:#2e77bc}.b-dn{color:#0079be}
-.b-lw{color:#0068b7}.b-fm{color:#00a040}.b-ms{color:#0b6bb5}.b-sc{color:#e8531f}
+.assure-img{overflow:hidden;width:100%}
+.assure-img img{display:block;width:100%;margin-top:-30.9%;margin-bottom:-29.6%}
 
 .rel{padding:16px 12px;border-top:1px solid var(--line)}
 .rel h2{font-size:16px;font-weight:900;margin:0 0 6px}
@@ -424,8 +410,7 @@ footer{background:#fafafa;border-top:1px solid var(--line);padding-bottom:10px}
       <button class="btn-order" data-act="order">ご注文手続きへ</button>
 
       <div class="refund">
-        <svg viewBox="0 0 100 100"><ellipse cx="16" cy="53" rx="15" ry="13" fill="#8cc63f"/><ellipse cx="84" cy="53" rx="15" ry="13" fill="#8cc63f"/><circle cx="50" cy="50" r="34" fill="#ee4148"/><path d="M50 20c14.8 0 25.5 10.7 25.5 25.5C75.5 62.8 64.8 75.5 50 75.5S24.5 62.8 24.5 45.5C24.5 30.7 35.2 20 50 20z" fill="#fff"/><circle cx="39" cy="44" r="3.6" fill="#ee4148"/><circle cx="61" cy="44" r="3.6" fill="#ee4148"/><path d="M42.5 57q7.5 7 15 0" stroke="#ee4148" stroke-width="3.3" fill="none" stroke-linecap="round"/></svg>
-        <span>万が一チケットが届かない場合は全額返金します</span>
+        <img src="IMG_20261224_015042.jpg" alt="万が一チケットが届かない場合は全額返金します">
       </div>
 
       <div class="links">
@@ -457,18 +442,8 @@ footer{background:#fafafa;border-top:1px solid var(--line);padding-bottom:10px}
 
     <div class="sec">
       <h2>チケジャムが安心・安全な理由</h2>
-      <div class="assure">
-        <div class="h">万が一、届かない場合は<br><b>全額返金</b> します！</div>
-        <div class="diagram">
-          <div class="nd buy"><div class="cir">👩</div>買い手</div>
-          <div class="ar">①→</div>
-          <div class="nd cen"><div class="cir">🐵</div>チケジャム</div>
-          <div class="ar">→③</div>
-          <div class="nd sell"><div class="cir">👨</div>売り手</div>
-        </div>
-        <div class="logos"><span class="b b-jcb">JCB</span><span class="b b-visa">VISA</span><span class="b b-mc">mastercard</span><span class="b b-dn">Diners Club</span><span class="b b-amx">AMERICAN EXPRESS</span></div>
-        <div class="logos"><span class="b b-lw">LAWSON</span><span class="b b-fm">FamilyMart</span><span class="b b-ms">MINISTOP</span><span class="b b-sc">Secoma</span></div>
-        <div class="note-box" style="text-align:left">1. 取引終了まで、チケット代金はチケジャムが預かりますので安心して取引ができます。<br>2. 取引相手にカード番号、金融機関口座情報を知らせる必要もありません。</div>
+      <div class="assure-img">
+        <img src="IMG_20261224_015015.jpg" alt="万が一、届かない場合は全額返金します">
       </div>
     </div>
 
