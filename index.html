@@ -34,7 +34,7 @@ header{background:#fff;border-bottom:1px solid #ececec;position:sticky;top:0;z-i
 /* ヘッダーのロゴは全画面で本物の画像 */
 .hd-btn{display:block;border:1px solid var(--red2);color:var(--red2);font-size:12.5px;font-weight:800;padding:6px 10px;border-radius:3px;white-space:nowrap;cursor:pointer;background:#fff;font-family:inherit}
 .logo svg,.lg-txt{display:none}
-.lg-img{display:block;width:129px;height:30px;background:url("Screenshot_20261224-011006.png") no-repeat 0 0;background-size:147px auto;background-position:-11px -150px}
+.lg-img{display:block;width:88px;height:23px;background:url("Screenshot_20261224-011006.png") no-repeat 0 0;background-size:101px auto;background-position:-6px -100px}
 body.is-login .bell,body.is-login .av{display:none}
 
 main{max-width:760px;margin:0 auto;padding-bottom:96px;background:#fff}
@@ -184,10 +184,17 @@ textarea{width:100%;min-height:150px;border:1px solid #ccc;border-radius:4px;pad
 .lg-h1{font-size:22px;font-weight:900;text-align:center;margin:0 0 24px;letter-spacing:.05em}
 #v-login .btn-sns{border-radius:4px;border-color:#d8d8d8;min-height:56px;padding:10px 14px;font-size:14.5px;margin-bottom:11px}
 #v-login .btn-sns .ic{left:14px}
-#v-login .btn-sns .y{color:#e60023;font-size:18px;letter-spacing:-.02em}
-#v-login .btn-sns .g{color:#4285F4;font-size:16px}
 #v-login .btn-sns.last{border:2px solid var(--red2)}
 #v-login .btn-sns .badge{position:absolute;top:-1px;right:-1px;background:var(--red2);color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:0 3px 0 6px}
+
+/* ログインボタンのアイコン（スクショから切り抜き） */
+#v-login .ic{width:24px;height:24px;background-image:url("Screenshot_20261224-020206.png");background-repeat:no-repeat;background-size:388px auto}
+.ic-yahoo{background-position:-55px -336px}
+.ic-apple{background-position:-51px -388px}
+.ic-google{background-position:-51px -445px}
+.ic-line{background-position:-55px -501px}
+.ic-mail{background-position:-51px -556px}
+
 .lg-links{display:grid;gap:15px;justify-items:center;margin:25px 0 2px}
 .lg-links a{color:var(--blue);font-size:13.5px;cursor:pointer}
 #v-login .divider{margin:24px 0 20px}
@@ -480,11 +487,11 @@ footer{background:#fafafa;border-top:1px solid var(--line);padding-bottom:10px}
     <div class="steps"><div class="st on">お客様情報入力</div><div class="st">注文内容確認</div><div class="st">注文完了</div></div>
     <div class="lgwrap">
       <h1 class="lg-h1">ログイン</h1>
-      <button class="btn-sns" data-act="prov" data-p="yahoo"><span class="ic y">Y!</span>Yahoo! JAPAN IDでログイン</button>
-      <button class="btn-sns" data-act="prov" data-p="apple"><span class="ic"></span>Appleでサインイン</button>
-      <button class="btn-sns last" data-act="prov" data-p="google"><span class="badge">前回ログイン</span><span class="ic g">G</span>Googleでログイン</button>
-      <button class="btn-sns" data-act="prov" data-p="line"><span class="ic"><span class="line-ic">LINE</span></span>LINEでログイン</button>
-      <button class="btn-sns" data-act="to" data-to="mail"><span class="ic mail-ic">✉</span>メールアドレスでログイン</button>
+      <button class="btn-sns" data-act="prov" data-p="yahoo"><span class="ic ic-yahoo"></span>Yahoo! JAPAN IDでログイン</button>
+      <button class="btn-sns" data-act="prov" data-p="apple"><span class="ic ic-apple"></span>Appleでサインイン</button>
+      <button class="btn-sns last" data-act="prov" data-p="google"><span class="badge">前回ログイン</span><span class="ic ic-google"></span>Googleでログイン</button>
+      <button class="btn-sns" data-act="prov" data-p="line"><span class="ic ic-line"></span>LINEでログイン</button>
+      <button class="btn-sns" data-act="to" data-to="mail"><span class="ic ic-mail"></span>メールアドレスでログイン</button>
       <div class="lg-links">
         <a data-act="to" data-to="other">その他のログイン方法はこちら</a>
         <a data-act="to" data-to="reset">パスワードを忘れた方はこちら</a>
