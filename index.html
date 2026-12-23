@@ -19,7 +19,7 @@ img{display:block;max-width:100%}
 
 header{background:var(--red);position:sticky;top:0;z-index:60}
 .hd{max-width:760px;margin:0 auto;padding:9px 12px;display:flex;align-items:center;gap:10px}
-.logo{display:flex;align-items:center;gap:7px;cursor:pointer}
+.logo{display:flex;align-items:center;gap:7px;cursor:pointer;flex:none}
 .logo svg{width:42px;height:42px}
 .lg-txt{line-height:1.02}
 .lg-txt .l1{font-size:19px;font-weight:900;letter-spacing:-.5px;color:#fff}
@@ -30,6 +30,17 @@ header{background:var(--red);position:sticky;top:0;z-index:60}
 .hd .bell b{position:absolute;top:-3px;right:-5px;background:#fff;color:var(--red);font-size:8px;border-radius:8px;padding:1px 4px;font-weight:900}
 .hd .av{width:32px;height:32px;border-radius:50%;background:#d9f0c4;display:flex;align-items:center;justify-content:center;font-size:16px;border:2px solid #fff;cursor:pointer}
 .hd .burger{color:#fff;font-size:22px;line-height:1;background:none;border:none;cursor:pointer;font-family:inherit}
+
+/* ログイン表示中だけヘッダーを白に */
+.hd-btn{display:none;border:1px solid var(--red2);color:var(--red2);font-size:12.5px;font-weight:800;padding:6px 10px;border-radius:3px;white-space:nowrap;cursor:pointer;background:#fff;font-family:inherit}
+.lg-img{display:none;height:28px;overflow:hidden}
+.lg-img img{display:block;height:68px;width:auto;margin-top:-18px}
+body:has(#v-login.on) header{background:#fff;border-bottom:1px solid #ececec}
+body:has(#v-login.on) .logo svg,body:has(#v-login.on) .lg-txt{display:none}
+body:has(#v-login.on) .lg-img{display:block}
+body:has(#v-login.on) .hd-btn{display:block}
+body:has(#v-login.on) .bell,body:has(#v-login.on) .av{display:none}
+body:has(#v-login.on) .burger{color:var(--red2)}
 
 main{max-width:760px;margin:0 auto;padding-bottom:96px;background:#fff}
 .wrap{background:var(--bg)}
@@ -175,11 +186,7 @@ textarea{width:100%;min-height:150px;border:1px solid #ccc;border-radius:4px;pad
 
 /* ログイン */
 .lgwrap{max-width:410px;margin:24px auto 0;padding:0 16px 40px}
-.lg-logo{text-align:center;font-size:27px;font-weight:900;color:var(--red2);letter-spacing:-1px}
-.lg-logo span{color:#8cc63f}
-.lg-lead{text-align:center;font-size:12px;color:#8a8a8a;margin:2px 0 16px}
 .card{background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.09);padding:18px}
-.notice{background:var(--pink);border-radius:8px;padding:10px 12px;font-size:12px;color:#a03a34;margin-bottom:14px}
 .btn-sns{position:relative;width:100%;background:#fff;border:1px solid #cfcfcf;border-radius:8px;padding:13px;font-size:13.5px;font-weight:800;font-family:inherit;color:#222;cursor:pointer;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
 .btn-sns:active{background:#f7f7f7}
 .btn-sns .ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:15px;font-weight:900}
@@ -188,6 +195,23 @@ textarea{width:100%;min-height:150px;border:1px solid #ccc;border-radius:4px;pad
 .fb-ic{color:#1877f2;font-family:Georgia,serif}
 .x-ic{color:#111}.am-ic{color:#232f3e;font-family:Georgia,serif}.ph-ic{color:#3a6fb0}.mail-ic{color:#555}
 .divider{border:none;border-top:1px solid #e0e0e0;margin:16px 0 12px}
+
+/* ログイン画面のデザイン */
+#v-login{padding-bottom:40px}
+#v-login .lg-notice{background:var(--pink);font-size:12.5px;color:#333;line-height:1.65;padding:11px 14px}
+#v-login .lgwrap{max-width:none;margin:0;padding:26px 16px 44px}
+.lg-h1{font-size:22px;font-weight:900;text-align:center;margin:0 0 24px;letter-spacing:.05em}
+#v-login .btn-sns{border-radius:4px;border-color:#d8d8d8;min-height:56px;padding:10px 14px;font-size:14.5px;margin-bottom:11px}
+#v-login .btn-sns .ic{left:14px}
+#v-login .btn-sns .y{color:#e60023;font-size:18px;letter-spacing:-.02em}
+#v-login .btn-sns .g{color:#4285F4;font-size:16px}
+#v-login .btn-sns.last{border:2px solid var(--red2)}
+#v-login .btn-sns .badge{position:absolute;top:-1px;right:-1px;background:var(--red2);color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:0 3px 0 6px}
+.lg-links{display:grid;gap:15px;justify-items:center;margin:25px 0 2px}
+.lg-links a{color:var(--blue);font-size:13.5px;cursor:pointer}
+#v-login .divider{margin:24px 0 20px}
+#v-login .center{margin:0 0 14px;font-size:14.5px}
+#v-login .btn-line{border-radius:4px;padding:15px;font-size:15px;margin-bottom:0}
 
 label{display:block;font-size:12.5px;font-weight:800;margin:12px 0 6px}
 input,select{width:100%;padding:12px;border:1px solid #d5d5d5;border-radius:8px;font-size:15px;font-family:inherit;background:#fff;outline:none;color:#333}
@@ -304,8 +328,11 @@ footer{background:#fafafa;border-top:1px solid var(--line);padding-bottom:10px}
         <path d="M42.5 57q7.5 7 15 0" stroke="#ee4148" stroke-width="3.3" fill="none" stroke-linecap="round"/>
       </svg>
       <div class="lg-txt"><div class="l1">チケ<span class="g">ジャム</span></div><div class="l2">ticket jam</div></div>
+      <span class="lg-img"><img src="logo.png" alt="チケジャム"></span>
     </div>
     <div class="sp"></div>
+    <a class="hd-btn" data-act="to" data-to="login">ログイン</a>
+    <a class="hd-btn" data-act="to" data-to="register">新規登録</a>
     <button class="bell" data-act="bell">🔔<b>3</b></button>
     <button class="av" data-act="to" data-to="login">🐸</button>
     <button class="burger" data-act="to" data-to="menu">☰</button>
@@ -479,27 +506,22 @@ footer{background:#fafafa;border-top:1px solid var(--line);padding-bottom:10px}
 
   <!-- ログイン -->
   <section id="v-login" class="view">
+    <div class="lg-notice">チケジャムはチケット売買アプリです。チケット価格は定価より安いまたは高い場合があります。</div>
+    <div class="steps"><div class="st on">お客様情報入力</div><div class="st">注文内容確認</div><div class="st">注文完了</div></div>
     <div class="lgwrap">
-      <div class="lg-logo">チケ<span>ジャム</span></div>
-      <div class="lg-lead">チケットの売買をもっと自由に。</div>
-      <div class="card">
-        <div class="notice">ご購入にはログインが必要です</div>
-        <button class="btn-sns" data-act="prov" data-p="yahoo"><span class="ic y">Y!</span>Yahoo! JAPAN IDでログイン</button>
-        <button class="btn-sns" data-act="prov" data-p="apple"><span class="ic"></span>Appleでサインイン</button>
-        <button class="btn-sns" data-act="prov" data-p="google"><span class="ic" style="color:#4285F4;font-weight:900">G</span>Googleでログイン</button>
-        <button class="btn-sns" data-act="prov" data-p="line"><span class="ic"><span class="line-ic">LINE</span></span>LINEでログイン</button>
-        <button class="btn-sns" data-act="to" data-to="mail"><span class="ic mail-ic">✉</span>メールアドレスでログイン</button>
-        <hr class="divider">
-        <label>メールアドレス</label>
-        <input id="lg-mail" type="email" placeholder="（例） example@ticketjam.jp" autocomplete="username">
-        <label>パスワード</label>
-        <input id="lg-pass" type="password" placeholder="パスワード" autocomplete="current-password">
-        <button class="btn-red" data-act="login">ログイン</button>
-        <a class="blink" data-act="to" data-to="reset">パスワードをお忘れの方</a>
+      <h1 class="lg-h1">ログイン</h1>
+      <button class="btn-sns" data-act="prov" data-p="yahoo"><span class="ic y">Y!</span>Yahoo! JAPAN IDでログイン</button>
+      <button class="btn-sns" data-act="prov" data-p="apple"><span class="ic"></span>Appleでサインイン</button>
+      <button class="btn-sns last" data-act="prov" data-p="google"><span class="badge">前回ログイン</span><span class="ic g">G</span>Googleでログイン</button>
+      <button class="btn-sns" data-act="prov" data-p="line"><span class="ic"><span class="line-ic">LINE</span></span>LINEでログイン</button>
+      <button class="btn-sns" data-act="to" data-to="mail"><span class="ic mail-ic">✉</span>メールアドレスでログイン</button>
+      <div class="lg-links">
+        <a data-act="to" data-to="other">その他のログイン方法はこちら</a>
+        <a data-act="to" data-to="reset">パスワードを忘れた方はこちら</a>
+        <a data-act="to" data-to="verify">確認メールを再送する方はこちら</a>
+        <a data-act="to" data-to="help">ログインできない方はこちら</a>
       </div>
-      <a class="blink" data-act="to" data-to="other">その他のログイン方法はこちら</a>
-      <a class="blink" data-act="to" data-to="verify">確認メールが届かない方はこちら</a>
-      <a class="blink" data-act="to" data-to="help">ログインできない方はこちら</a>
+      <hr class="divider">
       <p class="center">アカウントを持っていない方はこちら</p>
       <button class="btn-line" data-act="to" data-to="register">新規会員登録をする</button>
     </div>
