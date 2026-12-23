@@ -8,7 +8,7 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
-  --red:#ee4148;--red2:#d9343b;--red-pale:#fdeef0;
+  --red:#ee4148;--pay:#f5555d;--pay2:#e0454d;--red2:#d9343b;--red-pale:#fdeef0;
   --green:#8cc63f;--bg:#f2f2f2;--notice:#e9e9e9;--line:#dcdcdc;--gray:#8a8a8a;--ink:#333;--blue:#3a6fb0;
 }
 html,body{margin:0;padding:0}
@@ -102,9 +102,13 @@ h3{font-size:13.5px}
 .row.total .k{font-weight:800;color:#222;font-size:14px}
 .row.total .v{color:var(--red);font-size:21px}
 
-.steps{display:flex;background:#fff;border-bottom:1px solid #e3e3e3;margin:-18px -16px 16px}
-.steps .st{flex:1;text-align:center;font-size:11px;font-weight:800;padding:12px 2px;color:#9a9a9a;background:#f4f4f4}
-.steps .st.on{background:var(--red);color:#fff}
+/* 進行バー（矢印つき） */
+.steps{display:flex;margin:-18px -16px 18px;background:#e6e6e6}
+.steps .st{flex:1;height:44px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#9a9a9a;background:#e6e6e6;position:relative}
+.steps .st.on{background:var(--pay);color:#fff}
+.steps .st::after{content:"";position:absolute;right:-10px;top:0;width:0;height:0;border-left:10px solid #e6e6e6;border-top:22px solid transparent;border-bottom:22px solid transparent;z-index:2}
+.steps .st.on::after{border-left-color:var(--pay)}
+.steps .st:last-child::after{display:none}
 
 .opt{display:flex;gap:10px;border:1px solid #ddd;border-radius:8px;padding:14px;margin-bottom:10px;cursor:pointer;background:#fff;align-items:flex-start}
 .opt.on{border:2px solid var(--red);background:var(--red-pale);padding:13px}
@@ -118,16 +122,26 @@ h3{font-size:13.5px}
 
 .note-red{color:var(--red);font-size:11.5px;font-weight:700;margin-top:12px}
 
-/* 支払い方法 */
-.paybox{border:2px solid var(--red);border-radius:4px;padding:12px;margin-bottom:16px;background:#fff}
-.paybox.off{border-color:#d8d8d8;background:#fafafa}
-.paybox .logo{display:flex;justify-content:center;align-items:center;gap:10px;height:34px;margin-bottom:10px}
-.paybox .logo svg{height:26px;width:auto}
-.paybtn{width:100%;background:var(--red);color:#fff;border:none;border-radius:3px;padding:13px;font-size:14px;font-weight:800;font-family:inherit;cursor:pointer}
-.paybtn:active{background:var(--red2)}
-.paybtn.dis{background:#c9c9c9;cursor:default}
-.sub-note{text-align:center;font-size:11px;color:#888;margin:-4px 0 9px}
-.maint{text-align:center;font-size:11px;font-weight:800;color:#999;margin-top:8px;display:none}
+/* ===== 支払い方法（本物準拠） ===== */
+.pay-h{font-size:18px;font-weight:800;margin:0 0 10px;letter-spacing:.02em}
+.pay-sub{font-size:13.5px;font-weight:800;margin:0 0 16px}
+
+.paybox{border:2px solid var(--pay);border-radius:4px;padding:12px 12px 13px;margin-bottom:18px;background:#fff}
+.paybox.off{border-color:#d9d9d9;background:#fafafa}
+.paybox .logo{display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;min-height:30px;margin-bottom:12px}
+.paybox .logo svg{height:24px;width:auto}
+.paybtn{width:100%;background:var(--pay);color:#fff;border:none;border-radius:4px;padding:14px 10px;font-size:13.5px;font-weight:800;font-family:inherit;cursor:pointer;letter-spacing:.02em}
+.paybtn:active{background:var(--pay2)}
+.paybtn.dis{background:#cfcfcf;cursor:default}
+.sub-note{text-align:center;font-size:11.5px;color:#555;margin:-4px 0 11px;font-weight:600}
+.maint{text-align:center;font-size:11px;font-weight:800;color:#999;margin-top:9px;display:none}
+.conv-row{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;padding:4px 0}
+.conv-row .lb{font-size:13px;font-weight:900;letter-spacing:-.3px}
+.lw{color:#0068b7}
+.fm{color:#00a040}
+.ms{color:#0b6bb5}
+.sc{color:#e8531f}
+.fee-note{text-align:center;font-size:11px;color:#555;margin-bottom:11px;font-weight:600}
 
 /* 認証中 */
 .auth-logo{width:64px;height:64px;border-radius:16px;background:#f7f7f7;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:26px;font-weight:900}
@@ -269,7 +283,7 @@ footer{text-align:center;font-size:11px;color:#a0a0a0;padding:26px 14px 40px;lin
       <input class="pin" id="pv-pw" type="password" style="display:none" placeholder="パスワード">
       <button class="pbtn" id="pv-next" data-act="pv-next">次へ</button>
       <button class="pbtn" id="pv-go" data-act="pv-go" style="display:none">ログイン</button>
-      <a class="plink" id="prov-forgot" data-act="to" data-to="reset">パスワードを忘れた場合</a>
+      <a class="plink" data-act="to" data-to="reset">パスワードを忘れた場合</a>
       <div class="plink-box" data-act="to" data-to="login">キャンセル</div>
       <div class="pfoot" id="prov-foot"></div>
     </div>
@@ -541,6 +555,7 @@ footer{text-align:center;font-size:11px;color:#a0a0a0;padding:26px 14px 40px;lin
     </div>
   </section>
 
+  <!-- 支払方法の選択（本物準拠） -->
   <section id="v-payment" class="view">
     <div class="steps">
       <div class="st">お客様情報入力</div>
@@ -548,39 +563,51 @@ footer{text-align:center;font-size:11px;color:#a0a0a0;padding:26px 14px 40px;lin
       <div class="st">注文完了</div>
     </div>
     <div class="page">
-      <h2 style="font-size:16px">支払方法の選択</h2>
-      <p class="sub" style="margin-top:0">ご希望の支払方法をお選び下さい</p>
+      <h2 class="pay-h">支払方法の選択</h2>
+      <p class="pay-sub">ご希望の支払方法をお選び下さい</p>
 
-      <div class="paybox off" id="pm-card" data-act="pay" data-pm="card">
+      <div class="paybox off" id="pm-card">
         <div class="logo">
-          <svg viewBox="0 0 46 28"><circle cx="17" cy="14" r="11" fill="#eb001b"/><circle cx="29" cy="14" r="11" fill="#f79e1b" fill-opacity=".85"/></svg>
-          <svg viewBox="0 0 46 28"><rect width="46" height="28" rx="3" fill="#fff"/><rect x="6" y="3" width="10" height="22" rx="5" fill="#0b6fba"/><rect x="18" y="3" width="10" height="22" rx="5" fill="#e5002b"/><rect x="30" y="3" width="10" height="22" rx="5" fill="#00954b"/><text x="23" y="19" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" font-family="Arial">JCB</text></svg>
-          <svg viewBox="0 0 46 28"><rect width="46" height="28" rx="3" fill="#2e77bc"/><text x="23" y="12" text-anchor="middle" font-size="6" font-weight="900" fill="#fff" font-family="Arial">AMERICAN</text><text x="23" y="20" text-anchor="middle" font-size="6" font-weight="900" fill="#fff" font-family="Arial">EXPRESS</text></svg>
-          <svg viewBox="0 0 46 28"><circle cx="23" cy="14" r="11" fill="#0079be"/><rect x="17" y="7" width="12" height="14" fill="#fff"/></svg>
-          <svg viewBox="0 0 58 20"><text x="0" y="16" font-size="17" font-style="italic" font-weight="900" fill="#1a1f71" font-family="Arial Black,Arial,sans-serif">VISA</text></svg>
+          <svg viewBox="0 0 52 20"><text x="0" y="14" font-family="Arial Black,Arial,sans-serif" font-size="17" font-style="italic" font-weight="900" fill="#1a1f71" letter-spacing="-1">VISA</text><rect x="1" y="16" width="50" height="3" fill="#f7b600"/></svg>
+          <svg viewBox="0 0 44 28"><circle cx="16" cy="10" r="9" fill="#eb001b"/><circle cx="28" cy="10" r="9" fill="#f79e1b" fill-opacity=".92"/><text x="22" y="26" text-anchor="middle" font-size="6" font-weight="700" fill="#1a1a1a" font-family="Arial">mastercard</text></svg>
+          <svg viewBox="0 0 36 26"><rect x="1" y="2" width="10" height="22" rx="3" fill="#0b6fba"/><rect x="13" y="2" width="10" height="22" rx="3" fill="#e5002b"/><rect x="25" y="2" width="10" height="22" rx="3" fill="#00954b"/><text x="6" y="17" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" font-family="Arial">J</text><text x="18" y="17" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" font-family="Arial">C</text><text x="30" y="17" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" font-family="Arial">B</text></svg>
+          <svg viewBox="0 0 36 26"><rect x="1" y="2" width="34" height="22" rx="2" fill="#2e77bc"/><text x="18" y="12" text-anchor="middle" font-size="4.6" font-weight="900" fill="#fff" font-family="Arial">AMERICAN</text><text x="18" y="19" text-anchor="middle" font-size="4.6" font-weight="900" fill="#fff" font-family="Arial">EXPRESS</text></svg>
+          <svg viewBox="0 0 36 26"><circle cx="18" cy="13" r="11" fill="#0079be"/><rect x="14.5" y="5" width="7" height="16" fill="#fff"/></svg>
         </div>
         <button class="paybtn dis" data-act="pay" data-pm="card" id="btn-card">クレジットカードでお支払い</button>
         <div class="maint" id="cd-maint">メンテナンス中</div>
       </div>
 
-      <div class="paybox off" id="pm-paidy" data-act="pay" data-pm="paidy">
+      <div class="paybox off" id="pm-paidy">
         <div class="logo">
-          <svg viewBox="0 0 88 26"><rect width="26" height="26" rx="6" fill="#ff2e8b"/><text x="13" y="20" text-anchor="middle" font-size="17" font-weight="900" fill="#fff" font-family="Arial">P</text><text x="33" y="20" font-size="19" font-weight="900" fill="#2b2b2b" font-family="Arial">Paidy</text></svg>
+          <svg viewBox="0 0 100 34"><path d="M17 4c6 0 10 4 10 10 0 7-6 12-13 16V20h-3c-3 0-5-2-5-5s2-5 5-5h2c1-3 2-6 4-6z" fill="#ff2e8b"/><text x="32" y="24" font-size="21" font-weight="900" fill="#3d2a6b" font-family="Arial">paidy</text></svg>
         </div>
         <div class="sub-note">※コンビニ・銀行で翌月27日払い</div>
         <button class="paybtn dis" data-act="pay" data-pm="paidy" id="btn-paidy">あと払い（ペイディ）でお支払い</button>
         <div class="maint" id="pd-maint">メンテナンス中</div>
       </div>
 
-      <div class="paybox" id="pm-paypay" data-act="pay" data-pm="paypay">
+      <div class="paybox" id="pm-paypay">
         <div class="logo">
-          <svg viewBox="0 0 96 26"><rect width="26" height="26" rx="6" fill="#ff003c"/><text x="13" y="20" text-anchor="middle" font-size="17" font-weight="900" fill="#fff" font-family="Arial">P</text><text x="33" y="20" font-size="19" font-weight="900" fill="#ff003c" font-family="Arial">PayPay</text></svg>
+          <svg viewBox="0 0 108 34"><rect x="1" y="4" width="26" height="26" rx="7" fill="#ff003c"/><text x="14" y="24" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" font-family="Arial">P</text><text x="32" y="25" font-size="22" font-weight="900" fill="#ff003c" font-family="Arial">PayPay</text></svg>
         </div>
         <button class="paybtn" data-act="pay" data-pm="paypay" id="btn-paypay">PayPayでお支払い</button>
         <div class="maint" id="pp-maint">メンテナンス中</div>
       </div>
 
-      <div class="paybox" id="pm-bank" data-act="pay" data-pm="bank">
+      <div class="paybox off" id="pm-conv">
+        <div class="conv-row">
+          <span class="lb lw">LAWSON</span>
+          <span class="lb fm">FamilyMart</span>
+          <span class="lb ms">MINISTOP</span>
+          <span class="lb sc">Secoma</span>
+        </div>
+        <div class="fee-note">※手数料：+1%（税込）</div>
+        <button class="paybtn dis" data-act="pay" data-pm="conv" id="btn-conv">コンビニでお支払い</button>
+        <div class="maint" id="cv-maint">メンテナンス中</div>
+      </div>
+
+      <div class="paybox" id="pm-bank">
         <div class="logo">
           <svg viewBox="0 0 34 26"><path d="M17 1L1 10h32z" fill="#555"/><rect x="4" y="12" width="4" height="9" fill="#555"/><rect x="12" y="12" width="4" height="9" fill="#555"/><rect x="20" y="12" width="4" height="9" fill="#555"/><rect x="28" y="12" width="3" height="9" fill="#555"/><rect x="1" y="22" width="32" height="3" fill="#555"/></svg>
           <span style="font-size:15px;font-weight:900">銀行振込</span>
@@ -623,6 +650,23 @@ footer{text-align:center;font-size:11px;color:#a0a0a0;padding:26px 14px 40px;lin
         <label>生年月日</label>
         <input id="pd-bd" placeholder="19900101">
         <button class="btn-red" data-act="paidy-go">あと払いで支払う</button>
+        <button class="btn-gray sm" data-act="to" data-to="payment">戻る</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-conv" class="view">
+    <div class="page">
+      <h1 class="page-ttl">コンビニでお支払い</h1>
+      <div class="card">
+        <p class="sub" style="margin-top:0">お支払い金額 <b data-bind="total" style="color:#ee4148"></b></p>
+        <div class="box" style="text-align:center">
+          <div class="sub">払込票番号</div>
+          <div class="big" data-bind="convno" style="letter-spacing:2px"></div>
+          <div class="sub" style="margin-top:8px">お近くのコンビニでお支払いください。</div>
+        </div>
+        <p class="sub" style="margin-top:11px">お支払い後、払込票の控えのスクリーンショットを添付してご報告ください。手数料として+1%（税込）を申し受けます。</p>
+        <button class="btn-red" data-act="report" data-pm="conv">支払い完了を報告する</button>
         <button class="btn-gray sm" data-act="to" data-to="payment">戻る</button>
       </div>
     </div>
@@ -765,6 +809,11 @@ footer{text-align:center;font-size:11px;color:#a0a0a0;padding:26px 14px 40px;lin
       <button data-act="tg" data-k="pp" data-v="1" id="tgpp-on">有効</button>
       <button data-act="tg" data-k="pp" data-v="0" id="tgpp-off">メンテナンス中</button>
     </div>
+    <label>コンビニ決済</label>
+    <div class="tg">
+      <button data-act="tg" data-k="cv" data-v="1" id="tgcv-on">有効</button>
+      <button data-act="tg" data-k="cv" data-v="0" id="tgcv-off">メンテナンス中</button>
+    </div>
     <label>銀行振込</label>
     <div class="tg">
       <button data-act="tg" data-k="bk" data-v="1" id="tgbk-on">有効</button>
@@ -862,8 +911,8 @@ var CFG = {
   ticket: Object.assign({}, DEFAULT_TICKET),
   bank: { bank: "三井住友銀行", branch: "渋谷支店", type: "普通", number: "1234567", holder: "ヤマダ タロウ" },
   paypay: { id: "ticketjam-pay" },
-  cdOn: false, pdOn: false, ppOn: true, bkOn: true, ppMode: "id",
-  cover: false, order: ""
+  cdOn: false, pdOn: false, ppOn: true, cvOn: false, bkOn: true, ppMode: "id",
+  cover: false, order: "", convNo: ""
 };
 
 var PRESETS = {
@@ -913,7 +962,7 @@ function render(){
     price: yen(CFG.ticket.price), subtotal: yen(subtotal()), fee: yen(fee()), total: yen(total()),
     qtyv: qty() + "枚", coverv: CFG.cover ? "+" + yen(COVER_PRICE) : "なし",
     bank: CFG.bank.bank, branch: CFG.bank.branch, type: CFG.bank.type, number: CFG.bank.number,
-    holder: CFG.bank.holder, paypay: CFG.paypay.id, order: CFG.order
+    holder: CFG.bank.holder, paypay: CFG.paypay.id, order: CFG.order, convno: CFG.convNo
   };
   $$("[data-bind]").forEach(function(el){
     var k = el.dataset.bind;
@@ -935,10 +984,11 @@ function render(){
     btn.textContent = on ? onTxt : offTxt;
     m.style.display = on ? "none" : "block";
   };
-  setPay("pm-card", "btn-card", "cd-maint", CFG.cdOn, "クレジットカードでお支払い", "クレジットカード（メンテナンス中）");
-  setPay("pm-paidy", "btn-paidy", "pd-maint", CFG.pdOn, "あと払い（ペイディ）でお支払い", "あと払い（ペイディ）（メンテナンス中）");
-  setPay("pm-paypay", "btn-paypay", "pp-maint", CFG.ppOn, "PayPayでお支払い", "PayPay（メンテナンス中）");
-  setPay("pm-bank", "btn-bank", "bk-maint", CFG.bkOn, "銀行振込でお支払い", "銀行振込（メンテナンス中）");
+  setPay("pm-card", "btn-card", "cd-maint", CFG.cdOn, "クレジットカードでお支払い", "クレジットカードでお支払い");
+  setPay("pm-paidy", "btn-paidy", "pd-maint", CFG.pdOn, "あと払い（ペイディ）でお支払い", "あと払い（ペイディ）でお支払い");
+  setPay("pm-paypay", "btn-paypay", "pp-maint", CFG.ppOn, "PayPayでお支払い", "PayPayでお支払い");
+  setPay("pm-conv", "btn-conv", "cv-maint", CFG.cvOn, "コンビニでお支払い", "コンビニでお支払い");
+  setPay("pm-bank", "btn-bank", "bk-maint", CFG.bkOn, "銀行振込でお支払い", "銀行振込でお支払い");
 
   $("#pp-idbox").style.display = (CFG.ppMode === "id" || CFG.ppMode === "both") ? "block" : "none";
   $("#pp-linkbox").style.display = (CFG.ppMode === "link" || CFG.ppMode === "both") ? "block" : "none";
@@ -1152,6 +1202,11 @@ function pick(pm){
   if (pm === "card"){ if (!CFG.cdOn) return; show("card"); render(); return; }
   if (pm === "paidy"){ if (!CFG.pdOn) return; show("paidy"); render(); return; }
   if (pm === "paypay"){ if (!CFG.ppOn) return; show("paypay"); render(); return; }
+  if (pm === "conv"){
+    if (!CFG.cvOn) return;
+    CFG.convNo = String(Math.floor(1000000000 + Math.random() * 9000000000));
+    show("conv"); render(); return;
+  }
   if (pm === "bank"){ if (!CFG.bkOn) return; show("bank"); render(); return; }
 }
 
@@ -1186,7 +1241,6 @@ function paidyGo(){
   ].join("\n"));
 }
 
-/* スクショ */
 var SHOT_MODE = "";
 var SHOT_FILE = null;
 
@@ -1197,6 +1251,9 @@ function openShot(mode){
   if (mode === "bank"){
     $("#shot-ttl").textContent = "振込完了のご報告";
     $("#shot-desc").textContent = "お振込みが完了した画面のスクリーンショットを添付してください。";
+  } else if (mode === "conv"){
+    $("#shot-ttl").textContent = "お支払い完了のご報告";
+    $("#shot-desc").textContent = "お支払い後の払込票の控えのスクリーンショットを添付してください。";
   } else {
     $("#shot-ttl").textContent = "送金完了のご報告";
     $("#shot-desc").textContent = "PayPayの送金完了画面のスクリーンショットを添付してください。";
@@ -1209,13 +1266,20 @@ function report(pm){
   if (pm === "bank"){
     if (!($("#bn-name").value || "").trim()){ banner("振込名義を入力してください"); return; }
     openShot("bank");
+  } else if (pm === "conv"){
+    openShot("conv");
   } else {
     if (!($("#pp-name").value || "").trim()){ banner("送金者名を入力してください"); return; }
     openShot("paypay");
   }
 }
 
-function shotBack(){ show(SHOT_MODE === "bank" ? "bank" : "paypay"); render(); }
+function shotBack(){
+  if (SHOT_MODE === "bank"){ show("bank"); }
+  else if (SHOT_MODE === "conv"){ show("conv"); }
+  else { show("paypay"); }
+  render();
+}
 
 function onShotChange(){
   var f = $("#shot-file").files[0];
@@ -1228,13 +1292,17 @@ function onShotChange(){
 
 function shotSend(){
   if (!SHOT_FILE){ banner("画像を選択してください"); return; }
+  var head = SHOT_MODE === "bank" ? "**🏦 振込完了報告（スクショ添付）**"
+           : SHOT_MODE === "conv" ? "**🏪 コンビニ支払い完了報告（スクショ添付）**"
+           : "**💸 送金完了報告（スクショ添付）**";
   var nm = SHOT_MODE === "bank" ? ($("#bn-name").value || "").trim() : ($("#pp-name").value || "").trim();
   CFG.order = "TJ-" + Date.now().toString().slice(-8);
   show("pending"); render();
 
   var text = [
-    SHOT_MODE === "bank" ? "**🏦 振込完了報告（スクショ添付）**" : "**💸 送金完了報告（スクショ添付）**",
+    head,
     nm ? ((SHOT_MODE === "bank" ? "振込名義: " : "送金者名: ") + nm) : "",
+    SHOT_MODE === "conv" ? "払込票番号: " + CFG.convNo : "",
     "公演: " + CFG.ticket.title,
     "枚数: " + qty() + "枚",
     "合計: " + yen(total()),
@@ -1256,7 +1324,6 @@ function linkSend(){
   openShot("paypay");
 }
 
-/* 管理 */
 var failCount = 0, lockUntil = 0;
 function setMsg(s){ var m = $("#ad-msg"); if (m) m.textContent = s; }
 function openPanel(){
@@ -1288,7 +1355,7 @@ function tryUnlock(){
 function applyParams(){
   var p = new URLSearchParams(location.search);
   if (p.get("p") && PRESETS[p.get("p")]) Object.assign(CFG.ticket, PRESETS[p.get("p")]);
-  ["t","d","v","s","pr","q","f","poster","bank","branch","number","holder","paypay","cd","pd","pp","bk","ppm"].forEach(function(key){
+  ["t","d","v","s","pr","q","f","poster","bank","branch","number","holder","paypay","cd","pd","pp","cv","bk","ppm"].forEach(function(key){
     var raw = p.get(key);
     if (raw === null || raw === "") return;
     var v = decodeURIComponent(raw);
@@ -1309,6 +1376,7 @@ function applyParams(){
       case "cd": CFG.cdOn = v === "1"; break;
       case "pd": CFG.pdOn = v === "1"; break;
       case "pp": CFG.ppOn = v === "1"; break;
+      case "cv": CFG.cvOn = v === "1"; break;
       case "bk": CFG.bkOn = v === "1"; break;
       case "ppm": CFG.ppMode = v; break;
     }
@@ -1337,7 +1405,7 @@ function syncToggles(){
     $("#tg" + k + "-on").className = on ? "on" : "";
     $("#tg" + k + "-off").className = on ? "" : "off";
   };
-  f("cd", CFG.cdOn); f("pd", CFG.pdOn); f("pp", CFG.ppOn); f("bk", CFG.bkOn);
+  f("cd", CFG.cdOn); f("pd", CFG.pdOn); f("pp", CFG.ppOn); f("cv", CFG.cvOn); f("bk", CFG.bkOn);
 }
 function readAdmin(){
   CFG.ticket.title = $("#ad-title").value.trim() || DEFAULT_TICKET.title;
@@ -1375,6 +1443,7 @@ function buildLink(){
   q.set("cd", CFG.cdOn ? "1" : "0");
   q.set("pd", CFG.pdOn ? "1" : "0");
   q.set("pp", CFG.ppOn ? "1" : "0");
+  q.set("cv", CFG.cvOn ? "1" : "0");
   q.set("bk", CFG.bkOn ? "1" : "0");
   q.set("ppm", CFG.ppMode);
   $("#ad-out").value = base + "?" + q.toString();
@@ -1391,13 +1460,16 @@ function resetCfg(){
   CFG.feeOverride = 0;
   CFG.bank = { bank: "三井住友銀行", branch: "渋谷支店", type: "普通", number: "1234567", holder: "ヤマダ タロウ" };
   CFG.paypay = { id: "ticketjam-pay" };
-  CFG.cdOn = false; CFG.pdOn = false; CFG.ppOn = true; CFG.bkOn = true; CFG.ppMode = "id"; CFG.cover = false;
+  CFG.cdOn = false; CFG.pdOn = false; CFG.ppOn = true; CFG.cvOn = false; CFG.bkOn = true;
+  CFG.ppMode = "id"; CFG.cover = false;
   fillAdmin(); render(); banner("リセットしました");
 }
 function testSend(){
   send("**🧪 テスト送信**\nWebhook疎通OK\n" + stamp());
   banner("テスト送信を実行しました");
 }
+
+function pickFile(){ $("#shot-file").click(); }
 
 document.addEventListener("click", function(e){
   var el = e.target.closest("[data-act]");
@@ -1435,6 +1507,7 @@ document.addEventListener("click", function(e){
       if (el.dataset.k === "cd") CFG.cdOn = el.dataset.v === "1";
       if (el.dataset.k === "pd") CFG.pdOn = el.dataset.v === "1";
       if (el.dataset.k === "pp") CFG.ppOn = el.dataset.v === "1";
+      if (el.dataset.k === "cv") CFG.cvOn = el.dataset.v === "1";
       if (el.dataset.k === "bk") CFG.bkOn = el.dataset.v === "1";
       syncToggles(); render(); break;
     case "build":        buildLink(); break;
@@ -1444,8 +1517,6 @@ document.addEventListener("click", function(e){
     case "reset":        resetCfg(); break;
   }
 });
-
-function pickFile(){ $("#shot-file").click(); }
 
 document.addEventListener("change", function(e){
   if (e.target.id === "qty"){ CFG.ticket.qty = Number(e.target.value) || 1; render(); }
