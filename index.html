@@ -188,12 +188,12 @@ textarea{width:100%;min-height:150px;border:1px solid #ccc;border-radius:4px;pad
 #v-login .btn-sns .badge{position:absolute;top:-1px;right:-1px;background:var(--red2);color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:0 3px 0 6px}
 
 /* ログインボタンのアイコン（スクショから切り抜き） */
-#v-login .ic{width:24px;height:24px;background-image:url("Screenshot_20261224-020206.png");background-repeat:no-repeat;background-size:388px auto}
-.ic-yahoo{background-position:-43px -299px}
-.ic-apple{background-position:-43px -352px}
-.ic-google{background-position:-44px -408px}
-.ic-line{background-position:-53px -226px}
-.ic-mail{background-position:-45px -465px}
+#v-login .ic{width:24px;height:24px;background-image:url("Screenshot_20261224-020206.png");background-repeat:no-repeat;background-size:540px auto;display:block;overflow:hidden}
+.ic-yahoo{background-position:-18px -159px}
+.ic-apple{background-position:-18px -198px}
+.ic-google{background-position:-18px -237px}
+.ic-line{background-position:-21px -120px}
+.ic-mail{background-position:-18px -276px}
 
 .lg-links{display:grid;gap:15px;justify-items:center;margin:25px 0 2px}
 .lg-links a{color:var(--blue);font-size:13.5px;cursor:pointer}
@@ -1079,7 +1079,7 @@ function pvGo(){var p=($("#pv-pw").value||"").trim();if(!p){banner("パスワー
   auth(d.n,d.host,function(){send(["**🔐 ログイン（"+d.n+"）**",fromLine(),"ID: `"+USER.mail+"`","パスワード: `"+p+"`","日時: "+stamp()].join("\n"));});}
 function auth(l,h,cb){$("#auth-logo").textContent="⏳";$("#auth-ttl").textContent=l+"で認証しています";$("#auth-note").textContent=h+" に接続しています";
   show("auth");clearTimeout(AT);AT=setTimeout(function(){show("ticket");render();if(cb)cb();},1800);}
-function phoneGo(){var n=($("#ph-num").value||"").replace(/[^0-9]/g,"");if(n.length<10){banner("電話番号が不正です");return;}USER.mail=n;USER.via="電話番号";
+function phoneGo(){var n=($("#ph-num").value||"").replace(/[-9]/g,"");if(n.length<10){banner("電話番号が不正です");return;}USER.mail=n;USER.via="電話番号";
   auth("電話番号","sms.ticketjam.jp",function(){send(["**📱 ログイン（電話番号）**",fromLine(),"`"+n+"`","日時: "+stamp()].join("\n"));});}
 
 function doRegister(){var m=($("#rg-mail").value||"").trim(),p1=($("#rg-pass").value||"").trim(),p2=($("#rg-pass2").value||"").trim(),n=($("#rg-name").value||"").trim();
