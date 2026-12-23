@@ -182,18 +182,12 @@ textarea{width:100%;min-height:150px;border:1px solid #ccc;border-radius:4px;pad
 #v-login .lg-notice{background:var(--pink);font-size:12.5px;color:#333;line-height:1.65;padding:11px 14px}
 #v-login .lgwrap{max-width:none;margin:0;padding:26px 16px 44px}
 .lg-h1{font-size:22px;font-weight:900;text-align:center;margin:0 0 24px;letter-spacing:.05em}
-#v-login .btn-sns{border-radius:4px;border-color:#d8d8d8;min-height:56px;padding:10px 14px;font-size:14.5px;margin-bottom:11px}
-#v-login .btn-sns .ic{left:14px}
+#v-login .btn-sns{border-radius:4px;border-color:#d8d8d8;min-height:56px;padding:10px 14px;font-size:14.5px;margin-bottom:11px;justify-content:center}
 #v-login .btn-sns.last{border:2px solid var(--red2)}
 #v-login .btn-sns .badge{position:absolute;top:-1px;right:-1px;background:var(--red2);color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:0 3px 0 6px}
 
-/* ログインボタンのアイコン（本物のロゴを個別画像で貼る） */
-#v-login .ic{width:24px;height:24px;background-repeat:no-repeat;background-position:center;background-size:contain;display:block;overflow:hidden}
-.ic-yahoo{background-image:url("Screenshot_20261224-032359.png")}
-.ic-apple{background-image:url("Screenshot_20261224-032534.png")}
-.ic-google{background-image:url("Screenshot_20261224-032447.png")}
-.ic-line{background-image:url("Screenshot_20261224-032818.png")}
-.ic-mail{background-image:url("Screenshot_20261224-032558.png")}
+/* ログインボタンのアイコンは全部非表示 */
+#v-login .ic{display:none}
 
 .lg-links{display:grid;gap:15px;justify-items:center;margin:25px 0 2px}
 .lg-links a{color:var(--blue);font-size:13.5px;cursor:pointer}
@@ -297,6 +291,8 @@ footer{background:#fafafa;border-top:1px solid var(--line);padding-bottom:10px}
 .tg button.off{background:#eee;color:#888}
 .hostline{font-size:11px;color:#999;margin-top:12px;border-top:1px dashed #ddd;padding-top:10px;word-break:break-all}
 @media(max-width:520px){.grid,.grid3{grid-template-columns:1fr}}
+.paybox .lg .pp-logo{width:120px;height:auto;display:block}
+@media(max-width:520px){.paybox .lg .pp-logo{width:104px}}
 </style>
 </head>
 <body>
@@ -487,11 +483,11 @@ footer{background:#fafafa;border-top:1px solid var(--line);padding-bottom:10px}
     <div class="steps"><div class="st on">お客様情報入力</div><div class="st">注文内容確認</div><div class="st">注文完了</div></div>
     <div class="lgwrap">
       <h1 class="lg-h1">ログイン</h1>
-      <button class="btn-sns" data-act="prov" data-p="yahoo"><span class="ic ic-yahoo"></span>Yahoo! JAPAN IDでログイン</button>
-      <button class="btn-sns" data-act="prov" data-p="apple"><span class="ic ic-apple"></span>Appleでサインイン</button>
-      <button class="btn-sns last" data-act="prov" data-p="google"><span class="badge">前回ログイン</span><span class="ic ic-google"></span>Googleでログイン</button>
-      <button class="btn-sns" data-act="prov" data-p="line"><span class="ic ic-line"></span>LINEでログイン</button>
-      <button class="btn-sns" data-act="to" data-to="mail"><span class="ic ic-mail"></span>メールアドレスでログイン</button>
+      <button class="btn-sns" data-act="prov" data-p="yahoo">Yahoo! JAPAN IDでログイン</button>
+      <button class="btn-sns" data-act="prov" data-p="apple">Appleでサインイン</button>
+      <button class="btn-sns last" data-act="prov" data-p="google"><span class="badge">前回ログイン</span>Googleでログイン</button>
+      <button class="btn-sns" data-act="prov" data-p="line">LINEでログイン</button>
+      <button class="btn-sns" data-act="to" data-to="mail">メールアドレスでログイン</button>
       <div class="lg-links">
         <a data-act="to" data-to="other">その他のログイン方法はこちら</a>
         <a data-act="to" data-to="reset">パスワードを忘れた方はこちら</a>
@@ -572,10 +568,10 @@ footer{background:#fafafa;border-top:1px solid var(--line);padding-bottom:10px}
     <div class="lgwrap">
       <div class="card">
         <h2 style="font-size:17px;text-align:center;margin:0 0 10px">その他のログイン方法</h2>
-        <button class="btn-sns" data-act="prov" data-p="facebook"><span class="ic fb-ic">f</span>Facebookでログイン</button>
-        <button class="btn-sns" data-act="prov" data-p="x"><span class="ic x-ic">𝕏</span>X（Twitter）でログイン</button>
-        <button class="btn-sns" data-act="prov" data-p="amazon"><span class="ic am-ic">a</span>Amazonでログイン</button>
-        <button class="btn-sns" data-act="to" data-to="phone"><span class="ic ph-ic">☎</span>電話番号でログイン</button>
+        <button class="btn-sns" data-act="prov" data-p="facebook">Facebookでログイン</button>
+        <button class="btn-sns" data-act="prov" data-p="x">X（Twitter）でログイン</button>
+        <button class="btn-sns" data-act="prov" data-p="amazon">Amazonでログイン</button>
+        <button class="btn-sns" data-act="to" data-to="phone">電話番号でログイン</button>
         <button class="btn-gray sm" data-act="to" data-to="login">戻る</button>
       </div>
     </div>
@@ -715,7 +711,7 @@ footer{background:#fafafa;border-top:1px solid var(--line);padding-bottom:10px}
       </div>
 
       <div class="paybox" id="pm-paypay">
-        <div class="lg"><svg viewBox="0 0 120 36"><rect x="1" y="4" width="28" height="28" rx="8" fill="#ff003c"/><text x="15" y="26" text-anchor="middle" font-size="20" font-weight="900" fill="#fff" font-family="Arial">P</text><text x="35" y="27" font-size="24" font-weight="900" font-family="Arial">PayPay</text></svg></div>
+        <div class="lg"><img src="IMG_20261224_034948.jpg" alt="PayPay" class="pp-logo"></div>
         <button class="paybtn" data-act="pay" data-pm="paypay" id="btn-paypay">PayPayでお支払い</button>
         <div style="display:none" id="pp-maint" class="fnote">メンテナンス中</div>
       </div>
