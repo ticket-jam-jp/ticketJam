@@ -33,8 +33,7 @@ header{background:var(--red);position:sticky;top:0;z-index:60}
 
 /* ログイン表示中だけヘッダーを白に */
 .hd-btn{display:none;border:1px solid var(--red2);color:var(--red2);font-size:12.5px;font-weight:800;padding:6px 10px;border-radius:3px;white-space:nowrap;cursor:pointer;background:#fff;font-family:inherit}
-.lg-img{display:none;height:28px;overflow:hidden}
-.lg-img img{display:block;height:68px;width:auto;margin-top:-18px}
+.lg-img{display:none;width:129px;height:30px;background:url("logo.png") no-repeat 0 0;background-size:147px auto;background-position:-11px -150px}
 body:has(#v-login.on) header{background:#fff;border-bottom:1px solid #ececec}
 body:has(#v-login.on) .logo svg,body:has(#v-login.on) .lg-txt{display:none}
 body:has(#v-login.on) .lg-img{display:block}
@@ -328,7 +327,7 @@ footer{background:#fafafa;border-top:1px solid var(--line);padding-bottom:10px}
         <path d="M42.5 57q7.5 7 15 0" stroke="#ee4148" stroke-width="3.3" fill="none" stroke-linecap="round"/>
       </svg>
       <div class="lg-txt"><div class="l1">チケ<span class="g">ジャム</span></div><div class="l2">ticket jam</div></div>
-      <span class="lg-img"><img src="logo.png" alt="チケジャム"></span>
+      <span class="lg-img" role="img" aria-label="チケジャム"></span>
     </div>
     <div class="sp"></div>
     <a class="hd-btn" data-act="to" data-to="login">ログイン</a>
